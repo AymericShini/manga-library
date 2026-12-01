@@ -1,0 +1,6 @@
+#!/bin/sh
+# Refuses commits on main, except the first commit of a new repository.
+if [ "$(git symbolic-ref --quiet --short HEAD)" = "main" ] && git rev-parse --verify --quiet HEAD >/dev/null; then
+  echo "Commits on main are refused. Create a branch first: git switch -c <type>/<short-description>" >&2
+  exit 1
+fi

@@ -1,0 +1,54 @@
+name: Bug report
+description: Something behaves differently from what was specified (read docs/standards/bug-request.md first)
+title: "fix(scope): symptom and where it happens"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Link the rule id or acceptance criterion that is violated, if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered, minimal, from a known state, with the exact input.
+      placeholder: "1. ...\n2. ..."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Commit or version, runtime or browser, data set.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Error text, logs, screenshot. Remove secrets and personal data first.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - "S1 - data loss, security or outage"
+        - "S2 - core flow broken, no workaround"
+        - "S3 - broken, workaround exists"
+        - "S4 - cosmetic"
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis (optional)
+      description: A suspected cause, labelled as a guess.

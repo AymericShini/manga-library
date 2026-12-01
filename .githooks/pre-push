@@ -1,0 +1,14 @@
+#!/bin/sh
+# Refuses pushes that change main on the remote. Only the push that creates main is allowed.
+# Git sends one line per branch: <local ref> <local id> <remote ref> <remote id>. An all-zero remote id means it's new.
+while read -r _local_ref _local_id remote_ref remote_id; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    case "$remote_id" in
+      *[!0]*)
+        echo "Pushing to main is refused. Push your branch and open a pull request." >&2
+        exit 1
+        ;;
+    esac
+  fi
+done
+exit 0

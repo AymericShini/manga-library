@@ -1,0 +1,4 @@
+#!/bin/sh
+# Git commit-msg hook: validates the message with commitlint using the config next to this file.
+dir="$(cd "$(dirname "$0")" && pwd)"
+exec npx --yes @commitlint/cli@21.2.4 --config "$dir/commitlint.config.mjs" --edit "$1"

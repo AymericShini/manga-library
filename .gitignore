@@ -1,0 +1,7 @@
+.claude/settings.local.json
+.claude/session-log.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
