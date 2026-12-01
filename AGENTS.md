@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<One sentence: what this project is.> Stakes tier: <1 or 2>. Standards version: standards@97b381a.
+Manga Library is a web app that tracks what its owner reads and lets them share chosen manga; it does not host chapters. Stakes tier: 2. Standards version: standards@97b381a.
 
 ## Commands
 
