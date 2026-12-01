@@ -4,7 +4,7 @@ Answers come from `docs/standards/brief-questions.md`.
 
 ## Purpose and users
 
-Manga Library is a web app for keeping track of manga. It shows what its owner reads, where they stopped, and where to continue. It replaces a list kept by hand, where the owner opens each current favorite in turn to look for a new chapter. The owner can also choose which manga to share on a public page.
+Manga Library is a web app for keeping track of manga. It shows what its owner reads, where they stopped, and where to continue. It replaces a list kept by hand, where the owner opens each current favorite in turn to look for a new chapter. This takes manual work every week. The owner can also choose which manga to share on a public page.
 
 - **Owner:** one person, who manages the whole list. They decide whether the app is good enough. This is an app for real use, not a demonstration.
 - **Visitors:** friends and occasional visitors, who can only read what the owner shares. They do not have accounts.
@@ -17,7 +17,7 @@ A private manga is never sent to a visitor.
 
 Only the owner can change the list, and the list is not lost.
 
-Problems should show up in the owner's preview of the public page, tests of the exact server responses, and checks of the live site while signed out. If private information might be visible, the app is taken offline right away and stays offline until it is fixed.
+Problems should show up in the owner's preview of the public page, tests of the exact server responses, and checks of the live site while signed out. If private information might be visible, the owner takes the app offline right away. It stays offline until it is fixed. The steps for this are written and tested before real data is added.
 
 ## Success
 
@@ -50,15 +50,15 @@ It will never host chapters, let people read them in the app, or copy content fr
 
 ## Stakes tier
 
-Tier 2, because the app is live and public, and a mistake could expose private information, let someone else change the list, or lose it. Tier 2 applies from phase 1.
+Tier 2, because the app will be live and public, and a mistake could expose private information, let someone else change the list, or lose it. Tier 2 applies from phase 1.
 
 If the app is wrong for a day, the owner could lose track of their reading, or private information could be exposed. Saved data can be restored from a backup, but changes made after that backup may be lost. Information that has been shared cannot be taken back. Downtime alone does little harm.
 
 ## Data and privacy
 
 - **Data held:** the owner's reading activity, reading links, private manga and, in the app's settings, the owner's email. Phase 1 stores no visitor accounts.
-- **Public data:** only a shared manga's name, unit, last read, both statuses and whether it is a favorite. Links, sites, dates, private manga and how many manga are private are never public.
-- **Storage:** the list is in a SQLite database on the host. Verified daily backups are copied to another physical machine, and the latest 14 are kept. Backups are as private as the database. The owner's email is supplied as a setting when the app runs. It is never in the repository, Docker image or logs.
+- **Public data:** only a shared manga's name, unit (chapter or volume), last-read number, my status, manga status and whether it is a favorite. Links, sites, dates, private manga and how many manga are private are never public.
+- **Storage:** the list is in a SQLite database on the host. Verified daily backups are copied to another physical machine, and the latest 14 are kept. Backups are as private as the database. The owner's email is supplied as a setting when the app runs. It is never in the repository, released app or logs.
 - **Deletion:** data is kept until the owner deletes it. A deleted manga can stay in older backups until they are replaced.
 - **Development:** only made-up data is used. The real list is never committed, used in tests, put in logs, or sent to a model or other service.
 - **Before real data is added:** the live checks for owner access, the exact public responses and caching must pass, and a backup must be restored successfully.
@@ -67,25 +67,26 @@ If the app is wrong for a day, the owner could lose track of their reading, or p
 
 - **Main nouns:** list, manga, name, unit, last read, link, site, my status, manga status, Read on, latest release, favorite and visibility.
 - **Rules that must always hold:**
-  - Visitors can see a manga only when both the list and that manga are public.
+  - The whole list and each manga have their own public or private setting. Visitors can see a manga only when both are public.
   - The list starts private. New and imported manga are public unless the owner makes them private, but nobody else can see them while the list is private.
-  - Publishing the list needs confirmation after the owner sees exactly what will be shared.
+  - Publishing the list needs confirmation after the owner sees exactly what will be shared. While it is public, making every manga public needs the same confirmation. Adding one public manga, making one manga public, or using Undo to make manga public again takes effect right away.
+  - Restoring a backup always leaves the list private until the owner publishes it again.
   - Opening a link never changes progress. Read on updates automatically only when a higher last-read number is saved with the same unit and the owner has not changed the date.
   - An import only runs while the list is private. It adds every new manga or none, and never replaces an existing one.
   - A change based on an old version never overwrites a newer one.
 - **Expected size after one year:** up to about 500 manga and 100 visitors a week. These are test targets, not limits. One import of 1,000 items is also tested. New targets are set before phase 3.
-- **Availability:** there is no downtime target, and phase 1 has no downtime alerts. The owner follows written recovery steps. If a change cannot be saved, what they typed stays on the open page.
+- **Availability:** there is no downtime target, and phase 1 has no downtime alerts. The owner will follow written recovery steps, which are tested before real data is added. If a change cannot be saved, what they typed stays on the open page.
 
 ## Stack
 
-Decided in `docs/decisions/`. React, TypeScript, Node.js and SQLite are already chosen. Versions and other tools are chosen next.
+React, TypeScript, Node.js and SQLite are already chosen. Versions and other tools are not. The decisions will be recorded in `docs/decisions/`.
 
 ## Open questions
 
 | Question | Who decides | By when |
 | --- | --- | --- |
-| How many hours a week can the owner spend on the project? | Owner | B4 |
-| Is there a limit on AI usage? | Owner | B4 |
-| Which other physical machine can store backups at no extra cost? | Owner | B4 |
-| How familiar are visitors with this kind of tool? | Owner | B6 |
-| Can the required AI review run at no extra cost? If not, which option does the owner approve? | Owner | D8 |
+| How many hours a week can the owner spend on the project? | Owner | B4 (stack decision) |
+| Is there a limit on AI usage? | Owner | B4 (stack decision) |
+| Which other physical machine can store backups at no extra cost? | Owner | B4 (stack decision) |
+| How familiar are visitors with this kind of tool? | Owner | B6 (UI direction) |
+| Can the required AI review run at no extra cost? If not, which option does the owner approve? | Owner | D8 (AI review setup) |
