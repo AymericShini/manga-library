@@ -69,7 +69,7 @@ If the app is wrong for a day, the owner could lose track of their reading, or p
 - **Rules that must always hold:**
   - The whole list and each manga have their own public or private setting. Visitors can see a manga only when both are public.
   - The list starts private. New and imported manga are public unless the owner makes them private, but nobody else can see them while the list is private.
-  - Publishing the list needs confirmation after the owner sees exactly what will be shared. While it is public, making every manga public needs the same confirmation. Adding one public manga, making one manga public, or using Undo to make manga public again takes effect right away.
+  - Publishing the list needs confirmation after the owner sees exactly what will be shared. While the list is public, adding one public manga, making one manga public, or using Undo to make a manga public again takes effect right away.
   - Restoring a backup always leaves the list private until the owner publishes it again.
   - Opening a link never changes progress. Read on updates automatically only when a higher last-read number is saved with the same unit and the owner has not changed the date.
   - An import only runs while the list is private. It adds every new manga or none, and never replaces an existing one.
