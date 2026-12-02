@@ -1,0 +1,144 @@
+/* Design tokens for Manga Library. Values live only here; docs/ui/DESIGN.md and docs/decisions/0002-ui.md describe them. */
+:root {
+  color-scheme: light dark;
+
+  /* Colors: light value, then dark value */
+  --color-background-light: #f4f5f6;
+  --color-background-dark: #08090a;
+  --color-panel-light: #ffffff;
+  --color-panel-dark: #0f1011;
+  --color-control-light: #ffffff;
+  --color-control-dark: #18191b;
+  --color-hairline-light: #e3e4e7;
+  --color-hairline-dark: #23252a;
+  --color-control-border-light: #767b84;
+  --color-control-border-dark: #6b7079;
+  --color-text-light: #0f1011;
+  --color-text-dark: #f7f8f8;
+  --color-text-secondary-light: #565b63;
+  --color-text-secondary-dark: #9ea3ac;
+  --color-action-light: #5e6ad2;
+  --color-action-dark: #5e6ad2;
+  --color-action-text-light: #ffffff;
+  --color-action-text-dark: #ffffff;
+  --color-link-light: #4c57c2;
+  --color-link-dark: #9aa3ff;
+  --color-focus-light: #5e6ad2;
+  --color-focus-dark: #828fff;
+  --color-error-light: #b42318;
+  --color-error-dark: #ff9d94;
+  --color-error-surface-light: #fdeceb;
+  --color-error-surface-dark: #2a1110;
+  --color-warning-light: #8a4b00;
+  --color-warning-dark: #ffc46b;
+  --color-warning-surface-light: #fff4e2;
+  --color-warning-surface-dark: #2a1f0d;
+
+  --color-background: light-dark(var(--color-background-light), var(--color-background-dark));
+  --color-panel: light-dark(var(--color-panel-light), var(--color-panel-dark));
+  --color-control: light-dark(var(--color-control-light), var(--color-control-dark));
+  --color-hairline: light-dark(var(--color-hairline-light), var(--color-hairline-dark));
+  --color-control-border: light-dark(var(--color-control-border-light), var(--color-control-border-dark));
+  --color-text: light-dark(var(--color-text-light), var(--color-text-dark));
+  --color-text-secondary: light-dark(var(--color-text-secondary-light), var(--color-text-secondary-dark));
+  --color-action: light-dark(var(--color-action-light), var(--color-action-dark));
+  --color-action-text: light-dark(var(--color-action-text-light), var(--color-action-text-dark));
+  --color-link: light-dark(var(--color-link-light), var(--color-link-dark));
+  --color-focus: light-dark(var(--color-focus-light), var(--color-focus-dark));
+  --color-error: light-dark(var(--color-error-light), var(--color-error-dark));
+  --color-error-surface: light-dark(var(--color-error-surface-light), var(--color-error-surface-dark));
+  --color-warning: light-dark(var(--color-warning-light), var(--color-warning-dark));
+  --color-warning-surface: light-dark(var(--color-warning-surface-light), var(--color-warning-surface-dark));
+
+  /* Text: system fonts, sizes in rem */
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-size-small: 0.875rem;
+  --font-size-body: 1rem;
+  --font-size-large: 1.25rem;
+  --font-size-title: 1.5rem;
+  --font-weight-medium: 500;
+  --font-weight-strong: 600;
+  --letter-spacing-title: -0.02em;
+  --line-height: 1.5;
+
+  /* Spacing: 4-pixel steps */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Corners, focus and targets */
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+  --radius-round: 999px;
+  --focus-width: 0.125rem;
+  --target-min: 2.5rem;
+}
+
+/* Touch screens get larger targets */
+@media (pointer: coarse) {
+  :root { --target-min: 2.75rem; }
+}
+
+/* Browsers without light-dark() */
+@supports not (color: light-dark(white, black)) {
+  :root {
+    --color-background: var(--color-background-light);
+    --color-panel: var(--color-panel-light);
+    --color-control: var(--color-control-light);
+    --color-hairline: var(--color-hairline-light);
+    --color-control-border: var(--color-control-border-light);
+    --color-text: var(--color-text-light);
+    --color-text-secondary: var(--color-text-secondary-light);
+    --color-action: var(--color-action-light);
+    --color-action-text: var(--color-action-text-light);
+    --color-link: var(--color-link-light);
+    --color-focus: var(--color-focus-light);
+    --color-error: var(--color-error-light);
+    --color-error-surface: var(--color-error-surface-light);
+    --color-warning: var(--color-warning-light);
+    --color-warning-surface: var(--color-warning-surface-light);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background: var(--color-background-dark);
+      --color-panel: var(--color-panel-dark);
+      --color-control: var(--color-control-dark);
+      --color-hairline: var(--color-hairline-dark);
+      --color-control-border: var(--color-control-border-dark);
+      --color-text: var(--color-text-dark);
+      --color-text-secondary: var(--color-text-secondary-dark);
+      --color-action: var(--color-action-dark);
+      --color-action-text: var(--color-action-text-dark);
+      --color-link: var(--color-link-dark);
+      --color-focus: var(--color-focus-dark);
+      --color-error: var(--color-error-dark);
+      --color-error-surface: var(--color-error-surface-dark);
+      --color-warning: var(--color-warning-dark);
+      --color-warning-surface: var(--color-warning-surface-dark);
+    }
+  }
+}
+
+/* Windows high contrast and other forced color modes */
+@media (forced-colors: active) {
+  :root {
+    --color-background: Canvas;
+    --color-panel: Canvas;
+    --color-control: Field;
+    --color-hairline: CanvasText;
+    --color-control-border: ButtonBorder;
+    --color-text: CanvasText;
+    --color-text-secondary: CanvasText;
+    --color-action: ButtonText;
+    --color-action-text: ButtonFace;
+    --color-link: LinkText;
+    --color-focus: Highlight;
+    --color-error: CanvasText;
+    --color-error-surface: Canvas;
+    --color-warning: CanvasText;
+    --color-warning-surface: Canvas;
+  }
+}

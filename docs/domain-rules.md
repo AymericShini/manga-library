@@ -16,7 +16,7 @@ All of these rules belong to the `list` context. `docs/decisions/0003-one-list-a
 | R-LIST-008 | Read on changes automatically only as described in R-LIST-007, or when an edit is undone (R-LIST-018). | Manga |
 | R-LIST-009 | A Read on value changed by the owner, whether a date or unknown, is kept even if it is the same as the old value. | Manga |
 | R-LIST-010 | Visitors can see a manga only when both the list and that manga are public. | MangaList |
-| R-LIST-011 | A shared manga contains only its name, unit, last read, my status, manga status and favorite. | SharedManga |
+| R-LIST-011 | A shared manga contains only its name, last read, my status, manga status and favorite. | SharedManga |
 | R-LIST-012 | Publishing the list is refused unless the owner confirmed exactly what would be shared now. | MangaList |
 | R-LIST-013 | Making the list private takes effect without confirmation. | MangaList |
 | R-LIST-014 | A new list is private, and a new manga is public unless the owner chooses Private before it is first saved. | MangaList |
@@ -26,7 +26,7 @@ All of these rules belong to the `list` context. `docs/decisions/0003-one-list-a
 | R-LIST-018 | Undoing an edit restores only name, unit, last read, link, my status, manga status, Read on, latest release and favorite, and never visibility. | Manga |
 | R-LIST-019 | Undoing a visibility change to one manga restores only its visibility. | Manga |
 | R-LIST-020 | Restoring a backup makes the list private until the owner publishes it again. | MangaList (called by the restore use case) |
-| R-LIST-021 | An import needs text values for name, link and last read and a true or false value for favorite, reports each invalid item by its number, its name if it has one, and the reason, and sets both statuses to Not set, both dates to unknown and visibility to Public. | MangaList |
+| R-LIST-021 | An import needs text values for name, link and last read. Favorite is true or false, and a missing or null favorite means No. The import reports each invalid item by its number, its name if it has one, and the reason, and sets both statuses to Not set, both dates to unknown and visibility to Public. | MangaList |
 | R-LIST-022 | While the list is public, adding one public manga, making one manga public, or using Undo to make a manga public again takes effect without confirmation. | MangaList |
 | R-LIST-023 | An import is refused unless it would add exactly what the owner confirmed in its preview. | MangaList |
 | R-LIST-024 | What visitors receive reveals nothing about private manga, including how many there are, and is the same for a private list and a public list with no public manga. | MangaList |
@@ -41,6 +41,6 @@ All of these rules belong to the `list` context. `docs/decisions/0003-one-list-a
 - **R-LIST-004:** `https://XXX.example/read` is accepted, even though the last-read number changes which site opens. The owner decides where the marker goes. `javascript:alert(1)` is refused.
 - **R-LIST-005:** in `https://site.example/xxx/XXX`, only the capital `XXX` is replaced.
 - **R-LIST-016:** an item whose name is already in the list is skipped. One invalid item, or two items with the same name in the file, means that nothing is added. If items 3 and 7 are both named `One Title`, the report names both items, `One Title` and the reason: the same name appears twice.
-- **R-LIST-021:** a missing `favorite`, the text `"true"` for `favorite`, or a JSON number for `chapitre` is an error. Extra fields, including `notifications`, are ignored.
+- **R-LIST-021:** a missing `favorite` or `"favorite": null` becomes No. The text `"true"` for `favorite`, or a JSON number for `chapitre`, is an error. A missing or null `manga`, `url` or `chapitre` is an error. Extra fields, including `notifications`, are ignored.
 
 In the import file, the fields `manga`, `url`, `chapitre` and `favorite` become name, link, last read and favorite.

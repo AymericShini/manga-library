@@ -58,7 +58,7 @@ If the app is wrong for a day, the owner could lose track of their reading, or p
 ## Data and privacy
 
 - **Data held:** the owner's reading activity, reading links, private manga and, in the app's settings, the owner's email. Phase 1 stores no visitor accounts.
-- **Public data:** only a shared manga's name, unit (chapter or volume), last-read number, my status, manga status and whether it is a favorite. Links, sites, dates, private manga and how many manga are private are never public.
+- **Public data:** only a shared manga's name, last-read number, my status, manga status and whether it is a favorite. Units, links, sites, dates, private manga and how many manga are private are never public.
 - **Storage:** the list is in a SQLite database on the host. Verified daily backups are kept on the host, and the latest 14 are kept. The host is backed up too. If its backups are stored on the same hardware, one failure could lose everything. Backups are as private as the database. The owner's email is supplied as a setting when the app runs. It is never in the repository, released app or logs.
 - **Deletion:** data is kept until the owner deletes it. A deleted manga can stay in older daily backups and backups of the whole host until they are deleted.
 - **Demo data:** all demo manga are made up and kept in a separate database. Nothing comes from the owner's list.

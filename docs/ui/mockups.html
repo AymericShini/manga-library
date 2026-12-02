@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Manga Library mockups</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html.light { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  html.phone body { inline-size: 375px; overflow-x: hidden; }
+  html.phone .overlay { inset: 0 auto 0 0; inline-size: 375px; }
+  body {
+    margin: 0; font-family: var(--font-family); font-size: var(--font-size-body); line-height: var(--line-height);
+    color: var(--color-text); background: var(--color-background);
+  }
+  .page { padding: var(--space-6); }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-block-end: var(--space-4); }
+  h1 { font-size: var(--font-size-title); font-weight: var(--font-weight-strong); letter-spacing: var(--letter-spacing-title); margin: 0; margin-inline-end: auto; }
+  h2 { font-size: var(--font-size-large); font-weight: var(--font-weight-strong); letter-spacing: var(--letter-spacing-title); }
+  .label { display: inline-flex; align-items: center; min-block-size: 1.75rem; padding: 0 var(--space-2); border: 1px solid var(--color-control-border); border-radius: var(--radius-round); font-size: var(--font-size-small); font-weight: var(--font-weight-medium); }
+  .secondary { color: var(--color-text-secondary); font-size: var(--font-size-small); }
+  a { color: var(--color-link); }
+  button, .button {
+    font: inherit; font-size: var(--font-size-small); font-weight: var(--font-weight-medium);
+    min-block-size: var(--target-min); min-inline-size: var(--target-min); padding: var(--space-2) 0.875rem;
+    border-radius: var(--radius-control); border: 1px solid var(--color-control-border);
+    background: var(--color-control); color: var(--color-text); cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  }
+  button.primary { background: var(--color-action); color: var(--color-action-text); border-color: var(--color-action); }
+  button.compact { min-block-size: 2rem; min-inline-size: 2.5rem; padding: var(--space-1) var(--space-3); }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .focused { outline: var(--focus-width) solid var(--color-focus); outline-offset: 2px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-block: var(--space-3); }
+  .toolbar .summary { margin-inline-end: auto; color: var(--color-text-secondary); font-size: var(--font-size-small); }
+  .notice { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); border: 1px solid; margin-block: var(--space-3); font-size: var(--font-size-small); }
+  .notice.error { background: var(--color-error-surface); color: var(--color-error); border-color: var(--color-error); }
+  .notice.info { background: var(--color-panel); color: var(--color-text); border-color: var(--color-control-border); }
+  .notice .grow { flex: 1; }
+  .icon { inline-size: 1.25rem; block-size: 1.25rem; flex: none; }
+
+  .panel { background: var(--color-panel); border: 1px solid var(--color-hairline); border-radius: var(--radius-panel); }
+  .table-area { overflow-x: auto; }
+  table { border-collapse: separate; border-spacing: 0; inline-size: 100%; min-inline-size: 64rem; font-size: var(--font-size-small); }
+  caption { text-align: start; padding: var(--space-3) var(--space-4); font-weight: var(--font-weight-strong); font-size: var(--font-size-body); }
+  th, td { text-align: start; padding: var(--space-2) var(--space-3); border-block-end: 1px solid var(--color-hairline); vertical-align: middle; white-space: nowrap; }
+  tbody tr:last-child > * { border-block-end: 0; }
+  thead th { color: var(--color-text-secondary); font-weight: var(--font-weight-medium); }
+  th button.sort { border: 0; background: none; color: inherit; padding: var(--space-1); min-block-size: 1.75rem; min-inline-size: 0; font-weight: var(--font-weight-medium); }
+  tbody th { font-weight: var(--font-weight-medium); }
+  .number { font-variant-numeric: tabular-nums; }
+  td.actions { display: flex; gap: var(--space-1); }
+  tr.editing > * { background: var(--color-background); }
+
+  .switch { border: 0; background: none; padding: var(--space-1); min-inline-size: 0; min-block-size: 2rem; gap: var(--space-2); font-weight: 400; color: var(--color-text); }
+  .switch .track { inline-size: 2.25rem; block-size: 1.25rem; border-radius: var(--radius-round); background: var(--color-control); border: 2px solid var(--color-control-border); position: relative; flex: none; }
+  .switch .thumb { position: absolute; inset-block-start: 1px; inset-inline-start: 1px; inline-size: 0.875rem; block-size: 0.875rem; border-radius: 50%; background: var(--color-control-border); }
+  .switch[aria-checked="true"] .track { background: var(--color-action); border-color: var(--color-action); }
+  .switch[aria-checked="true"] .thumb { inset-inline-start: auto; inset-inline-end: 1px; background: var(--color-action-text); }
+  .switch .value { min-inline-size: 3.25rem; text-align: start; }
+
+  input, select {
+    font: inherit; font-size: var(--font-size-small); color: var(--color-text); background: var(--color-control);
+    border: 1px solid var(--color-control-border); border-radius: var(--radius-control);
+    min-block-size: var(--target-min); padding: var(--space-2) var(--space-3); inline-size: 100%;
+  }
+  .field { display: grid; gap: var(--space-1); }
+  .field label, .name { font-size: var(--font-size-small); font-weight: var(--font-weight-medium); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .stack { display: grid; gap: var(--space-3); }
+  .row-between { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+
+  .cards { display: grid; gap: var(--space-3); }
+  .card { padding: var(--space-4); }
+  .card h3 { margin: 0 0 var(--space-2); font-size: var(--font-size-large); font-weight: var(--font-weight-strong); letter-spacing: var(--letter-spacing-title); }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); margin: 0 0 var(--space-3); font-size: var(--font-size-small); align-items: center; }
+  .card dt { color: var(--color-text-secondary); }
+  .card dd { margin: 0; }
+  .card .buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+  .overlay { position: fixed; inset: 0; background: color-mix(in oklab, black 55%, transparent); display: grid; place-items: center; padding: var(--space-4); }
+  .dialog { background: var(--color-panel); color: var(--color-text); border: 1px solid var(--color-hairline); border-radius: var(--radius-panel); padding: var(--space-6); max-inline-size: 36rem; inline-size: 100%; max-block-size: 100%; overflow: auto; box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.35); }
+  .dialog.wide { max-inline-size: 56rem; }
+  .dialog h2 { margin-block-start: 0; }
+  .dialog p, .dialog li { font-size: var(--font-size-small); }
+  .dialog .buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); margin-block-start: var(--space-4); }
+  .dialog table { min-inline-size: 0; }
+
+  .center { min-block-size: 100vh; display: grid; place-items: center; padding: var(--space-4); }
+  .login { max-inline-size: 26rem; inline-size: 100%; display: grid; gap: var(--space-4); padding: var(--space-6); }
+  .login .choice { display: grid; gap: var(--space-1); }
+  .login .choice button { inline-size: 100%; }
+  .empty { padding: var(--space-8) var(--space-4); text-align: center; }
+  .visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<p class="visually-hidden" role="status" id="status"></p>
+<script>
+const params = new URLSearchParams(location.search);
+const view = params.get("view") || "management-desktop-light";
+document.documentElement.classList.add(view.endsWith("-dark") ? "dark" : "light");
+const phone = view.includes("-phone-");
+if (phone) document.documentElement.classList.add("phone");
+
+const manga = [
+  { name: "Iron Orchard", last: "3", site: "site.example", my: "Reading", status: "Active", readOn: "2026-11-20", latest: "2026-11-18", fav: true, vis: "Public" },
+  { name: "Moon Garden", last: "41", site: "site.example", my: "Reading", status: "Active", readOn: "2026-11-28", latest: "2026-11-27", fav: true, vis: "Public" },
+  { name: "One Title", last: "69.1", site: "site.example", my: "Paused", status: "Hiatus", readOn: "", latest: "", fav: false, vis: "Public" },
+  { name: "Paper Lantern", last: "12", site: "site.example", my: "Dropped", status: "Finished", readOn: "2026-10-02", latest: "", fav: false, vis: "Private" },
+  { name: "Quiet Harbor", last: "205", site: "site.example", my: "Not set", status: "Not set", readOn: "", latest: "2026-11-30", fav: false, vis: "Public" },
+];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const date = (d) => d || "Unknown";
+const errIcon = `<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path fill="var(--color-error-surface)" d="M9 5h2v6H9zm0 8h2v2H9z"/></svg>`;
+const infoIcon = `<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M9.25 8.5h1.5V14h-1.5zm0-3h1.5V7h-1.5z"/></svg>`;
+
+function toggle(on, onWord, offWord, name, disabled = false) {
+  return `<button class="switch" role="switch" aria-checked="${on}" aria-label="${name}"${disabled ? " disabled" : ""}><span class="track"><span class="thumb"></span></span><span class="value">${on ? onWord : offWord}</span></button>`;
+}
+const favSwitch = (m, disabled) => toggle(m.fav, "Yes", "No", `Favorite, ${esc(m.name)}`, disabled);
+const visSwitch = (m, disabled) => toggle(m.vis === "Public", "Public", "Private", `Public, ${esc(m.name)}`, disabled);
+function select(options, value, label, style = "") {
+  return `<select aria-label="${label}"${style ? ` style="${style}"` : ""}>${options.map((o) => `<option${o === value ? " selected" : ""}>${o}</option>`).join("")}</select>`;
+}
+function summary(isPublic, count) {
+  return `<span class="summary">${isPublic ? `Your list is Public. Visitors can see ${count} manga.` : "Your list is Private. Visitors can see 0 manga."}</span>`;
+}
+const headers = ["Last read", "Site", "My status", "Manga status", "Read on", "Latest release", "Favorite", "Visibility"];
+function managementTable(rows, { readOnly = false, editRow = -1, conflict = false } = {}) {
+  const head = `<thead><tr><th scope="col" aria-sort="ascending"><button class="sort">Name &#9650;</button></th>${headers.map((h) => `<th scope="col"><button class="sort">${h}</button></th>`).join("")}<th scope="col">Actions</th></tr></thead>`;
+  const body = rows.map((m, i) => {
+    if (i === editRow) return editRowHtml(m, conflict);
+    const editing = editRow >= 0;
+    const fav = readOnly ? (m.fav ? "Yes" : "No") : favSwitch(m, editing);
+    const vis = readOnly ? m.vis : visSwitch(m, editing);
+    const actions = readOnly ? `<button class="compact">Open</button>` : `<button class="compact">Open</button><button class="compact"${editing ? " disabled" : ""}>Edit</button><button class="compact">Delete</button>`;
+    return `<tr><th scope="row">${esc(m.name)}</th><td class="number">${m.last}</td><td><a href="#">${m.site}</a></td><td>${m.my}</td><td>${m.status}</td><td class="number">${date(m.readOn)}</td><td class="number">${date(m.latest)}</td><td>${fav}</td><td>${vis}</td><td class="actions">${actions}</td></tr>`;
+  }).join("");
+  return `<div class="panel table-area" role="region" aria-labelledby="cap" tabindex="0"><table><caption id="cap">Manga list</caption>${head}<tbody>${body}</tbody></table></div>`;
+}
+function editRowHtml(m, conflict) {
+  const rows = `<tr class="editing">
+    <th scope="row"><input aria-label="Name" value="${esc(m.name)}" style="min-inline-size:9rem"></th>
+    <td><div style="display:flex;gap:var(--space-1)"><input class="focused number" aria-label="Last read" value="${conflict ? "71" : "70"}" style="inline-size:4.5rem">${select(["Chapter", "Volume"], "Chapter", "Unit", "inline-size:7rem")}</div></td>
+    <td>${m.site}</td>
+    <td>${select(["Reading", "Paused", "Dropped", "Not set"], conflict ? "Paused" : m.my, "My status", "min-inline-size:7.5rem")}</td>
+    <td>${select(["Active", "Hiatus", "Finished", "Not set"], m.status, "Manga status", "min-inline-size:7.5rem")}</td>
+    <td class="secondary">Below</td><td class="secondary">Below</td>
+    <td>${favSwitch(m)}</td><td>${m.vis}</td>
+    <td class="actions"><button class="compact primary">Save</button><button class="compact">Cancel</button></td></tr>
+    <tr class="editing"><td colspan="10"><div style="display:grid;grid-template-columns:1fr auto auto;gap:var(--space-4);align-items:end">
+      <div class="field"><label for="link">Link</label><input id="link" value="https://site.example/one-title/chapter-XXX"></div>
+      <div class="field"><label for="ro">Read on</label><div style="display:flex;gap:var(--space-1)"><input id="ro" placeholder="Unknown" value="${m.readOn}" style="inline-size:9rem"><button class="compact">Clear</button></div></div>
+      <div class="field"><label for="lr">Latest release</label><div style="display:flex;gap:var(--space-1)"><input id="lr" placeholder="Unknown" value="${m.latest}" style="inline-size:9rem"><button class="compact">Clear</button></div></div>
+    </div></td></tr>`;
+  if (!conflict) return rows;
+  return `<tr><td colspan="10"><div class="notice error" role="alert">${errIcon}<div class="grow"><strong>Error: This manga changed on another device. Your changes were not saved.</strong><br>
+    Saved now: Last read 70, My status Reading. You typed: Last read 71, My status Paused.</div>
+    <button>Keep editing with my changes</button><button>Use the saved version</button></div></td></tr>` + rows;
+}
+function cards(rows, { readOnly = false, publicOnly = false } = {}) {
+  return `<div class="cards">${rows.map((m) => {
+    let fields;
+    if (publicOnly) fields = [["Last read", m.last], ["My status", m.my], ["Manga status", m.status], ["Favorite", m.fav ? "Yes" : "No"]];
+    else fields = [["Last read", m.last], ["Site", m.site], ["My status", m.my], ["Manga status", m.status], ["Read on", date(m.readOn)], ["Latest release", date(m.latest)],
+      ["Favorite", readOnly ? (m.fav ? "Yes" : "No") : favSwitch(m)], ["Visibility", readOnly ? m.vis : visSwitch(m)]];
+    const buttons = publicOnly ? "" : readOnly ? `<div class="buttons"><button>Open</button></div>` : `<div class="buttons"><button>Open</button><button>Edit</button><button>Delete</button></div>`;
+    return `<article class="panel card"><h3>${esc(m.name)}</h3><dl>${fields.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>${buttons}</article>`;
+  }).join("")}</div>`;
+}
+function formCard(m, title, adding = false, publicList = false) {
+  const v = (x) => (adding ? "" : x);
+  return `<article class="panel card"><h3>${title}</h3><div class="stack">
+    <div class="field"><label for="n">Name</label><input id="n" class="focused" value="${adding ? "" : esc(m.name)}"></div>
+    <div class="grid2"><div class="field"><label for="l">Last read</label><input id="l" class="number" value="${v(m.last)}"></div>
+      <div class="field"><label for="u">Unit</label>${select(["Chapter", "Volume"], "Chapter", "Unit")}</div></div>
+    <div class="field"><label for="k">Link</label><input id="k" value="${adding ? "https://" : "https://site.example/one-title/chapter-XXX"}"></div>
+    <div class="grid2"><div class="field"><span class="name">My status</span>${select(["Reading", "Paused", "Dropped", "Not set"], adding ? "Not set" : m.my, "My status")}</div>
+      <div class="field"><span class="name">Manga status</span>${select(["Active", "Hiatus", "Finished", "Not set"], adding ? "Not set" : m.status, "Manga status")}</div></div>
+    <div class="grid2"><div class="field"><label for="ro2">Read on</label><input id="ro2" placeholder="Unknown" value="${v(m.readOn)}"></div>
+      <div class="field"><label for="lr2">Latest release</label><input id="lr2" placeholder="Unknown" value="${v(m.latest)}"></div></div>
+    <div class="row-between"><span class="name">Favorite</span>${toggle(!adding && m.fav, "Yes", "No", "Favorite")}</div>
+    ${adding ? `<div class="row-between"><span class="name">Visibility</span>${toggle(true, "Public", "Private", "Public")}</div>
+      ${publicList ? `<p class="secondary" style="margin:0">Your list is public. A Public manga is visible to visitors as soon as you save it.</p>` : ""}` : ""}
+    <div style="display:flex;gap:var(--space-2)"><button class="primary">Save</button><button>Cancel</button></div>
+  </div></article>`;
+}
+function managementPage({ readOnly = false, editRow = -1, conflict = false, phoneEdit = false, adding = false, privateList = false, changed = false } = {}) {
+  if (phone && adding) return `<main class="page">${formCard(manga[0], "Add a manga", true, true)}</main>`;
+  if (phone && phoneEdit) return `<main class="page">${formCard(manga[2], "Edit One Title")}</main>`;
+  const top = readOnly
+    ? `<header><h1>Manga Library</h1><span class="label">Demo user: view only</span><button>Preview public page</button><button>Leave the demo</button></header>`
+    : `<header><h1>Manga Library</h1><button>Preview public page</button></header>`;
+  const intro = readOnly ? `<p class="secondary">This is a made-up list. You can sort, show or hide columns, open example links and preview the public page. You cannot change anything.</p>` : "";
+  const bar = readOnly
+    ? `<div class="toolbar"><span class="summary"></span>${phone ? "<button>Sort &#9662;</button>" : ""}<button>Columns &#9662;</button></div>`
+    : `<div class="toolbar">${privateList ? summary(false) : summary(true, 4)}<button>${privateList ? "Make list public" : "Make list private"}</button></div>
+       <div class="toolbar"><button class="primary">Add</button><button>Import</button>${phone ? "<button>Sort &#9662;</button>" : ""}<button>Columns &#9662;</button></div>`;
+  const notice = changed ? `<div class="notice info" role="status">${infoIcon}<span class="grow">This list changed on another device.</span><button>Refresh</button></div>` : "";
+  const site = (rows) => (readOnly ? rows.map((m) => ({ ...m, site: "example.com" })) : rows);
+  const content = phone ? cards(site(manga), { readOnly }) : managementTable(site(manga), { readOnly, editRow, conflict });
+  const undo = !readOnly && !phone && editRow < 0 ? `<div class="toolbar"><button>Undo edit of One Title</button></div>` : "";
+  return `<main class="page">${top}${intro}${bar}${notice}${content}${undo}</main>`;
+}
+function dialog(html, wide = false) {
+  return `<div class="overlay"><div class="dialog${wide ? " wide" : ""}" role="dialog" aria-modal="true" aria-labelledby="dlg">${html}</div></div>`;
+}
+const shared = manga.filter((m) => m.vis === "Public");
+const sharedRows = () => shared.map((m) => `<tr><th scope="row">${esc(m.name)}</th><td class="number">${m.last}</td><td>${m.my}</td><td>${m.status}</td><td>${m.fav ? "Yes" : "No"}</td></tr>`).join("");
+function publicPage({ empty = false } = {}) {
+  let content;
+  if (empty) content = `<div class="panel empty"><p>There is no public list here.</p></div>`;
+  else if (phone) content = `<div class="toolbar"><h2 style="margin:0;margin-inline-end:auto">Shared manga</h2><button>Sort &#9662;</button></div>${cards(shared, { publicOnly: true })}`;
+  else content = `<div class="panel table-area" role="region" aria-labelledby="pcap" tabindex="0"><table style="min-inline-size:36rem"><caption id="pcap">Shared manga</caption>
+    <thead><tr><th scope="col" aria-sort="ascending"><button class="sort">Name &#9650;</button></th><th scope="col"><button class="sort">Last read</button></th><th scope="col"><button class="sort">My status</button></th><th scope="col"><button class="sort">Manga status</button></th><th scope="col"><button class="sort">Favorite</button></th></tr></thead>
+    <tbody>${sharedRows()}</tbody></table></div>`;
+  return `<main class="page"><header><h1>Manga Library</h1><a class="button" href="#">Log in</a></header>${content}</main>`;
+}
+function loginPage() {
+  return `<main class="center"><div class="panel login"><h1 style="margin:0">Manga Library</h1>
+    <div class="choice"><button class="primary">Sign in</button><span class="secondary">For the owner. Opens the sign-in page to manage the list.</span></div>
+    <div class="choice"><button>Try the demo</button><span class="secondary">Look around a made-up list. You cannot change anything.</span></div>
+    <a href="#">Back to the public page</a></div></main>`;
+}
+const views = {
+  "management-desktop-light": () => managementPage(),
+  "management-desktop-dark": () => managementPage(),
+  "management-phone-light": () => managementPage(),
+  "edit-desktop-light": () => managementPage({ editRow: 2 }),
+  "edit-phone-light": () => managementPage({ phoneEdit: true }),
+  "add-phone-light": () => managementPage({ adding: true }),
+  "conflict-desktop-light": () => managementPage({ editRow: 2, conflict: true }),
+  "delete-desktop-light": () => managementPage() + dialog(`<h2 id="dlg">Delete One Title?</h2><p>This cannot be undone. Only restoring a backup brings it back.</p><div class="buttons"><button class="focused">Keep it</button><button class="primary">Delete</button></div>`),
+  "changed-desktop-dark": () => managementPage({ editRow: 2, changed: true }),
+  "preview-desktop-light": () => managementPage() + dialog(`<h2 id="dlg">Public page preview</h2><p>Your list is Public, so visitors see these 4 manga:</p>
+    <table><thead><tr><th scope="col">Name</th><th scope="col">Last read</th><th scope="col">My status</th><th scope="col">Manga status</th><th scope="col">Favorite</th></tr></thead><tbody>${sharedRows()}</tbody></table>
+    <div class="buttons"><button class="focused">Close</button></div>`, true),
+  "publish-phone-light": () => managementPage({ privateList: true }) + dialog(`<h2 id="dlg">Make your list public?</h2><p>Visitors will see these 4 manga, with only: name, last read, my status, manga status and favorite.</p>
+    <ul>${shared.map((m) => `<li>${esc(m.name)}, ${m.last}</li>`).join("")}</ul><p class="secondary">Units, links, sites, dates and private manga stay hidden.</p>
+    <div class="buttons"><button class="focused">Keep it private</button><button class="primary">Make public</button></div>`),
+  "import-preview-desktop-light": () => managementPage({ privateList: true }) + dialog(`<h2 id="dlg">Import preview: list.json</h2><p class="focused" tabindex="-1">3 manga will be added. 1 will be skipped. No errors.</p>
+    <p class="name">Will be added</p>
+    <table><thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Last read</th><th scope="col">Unit</th><th scope="col">Favorite</th></tr></thead><tbody>
+    <tr><td class="number">1</td><th scope="row">Silver Tide</th><td class="number">12</td><td>${select(["Chapter", "Volume"], "Chapter", "Unit for Silver Tide")}</td><td>No</td></tr>
+    <tr><td class="number">2</td><th scope="row">Glass Meadow</th><td class="number">3</td><td>${select(["Chapter", "Volume"], "Volume", "Unit for Glass Meadow")}</td><td>Yes</td></tr>
+    <tr><td class="number">4</td><th scope="row">North Lantern</th><td class="number">205</td><td>${select(["Chapter", "Volume"], "Chapter", "Unit for North Lantern")}</td><td>No</td></tr></tbody></table>
+    <p class="name">Will be skipped, because the name is already in your list</p><p>3. Moon Garden</p>
+    <p class="secondary">New manga are Public, with both statuses Not set and both dates unknown. A missing favorite means No.</p>
+    <div class="buttons"><button>Cancel</button><button class="primary">Add 3 manga</button></div>`, true),
+  "import-error-phone-light": () => managementPage({ privateList: true }) + dialog(`<h2 id="dlg">Import preview: list.json</h2>
+    <div class="notice error" role="alert">${errIcon}<div><strong>Error: nothing can be added.</strong> Fix these 2 items in the file, then choose it again.</div></div>
+    <ul><li>Item 5, Silver Tide: favorite must be true, false or empty.</li><li>Items 7 and 9, One Title: the same name appears twice.</li></ul>
+    <div class="buttons"><button class="focused">Choose another file</button><button>Cancel</button></div>`),
+  "login-desktop-light": () => loginPage(),
+  "login-phone-light": () => loginPage(),
+  "demo-desktop-light": () => managementPage({ readOnly: true }),
+  "public-desktop-light": () => publicPage(),
+  "public-desktop-dark": () => publicPage(),
+  "public-phone-light": () => publicPage(),
+  "public-empty-phone-light": () => publicPage({ empty: true }),
+};
+document.getElementById("root").innerHTML = (views[view] || views["management-desktop-light"])();
+</script>
+</body>
+</html>
