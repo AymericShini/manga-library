@@ -41,7 +41,7 @@ It will never host chapters, let people read them in the app, or copy content fr
 ## Constraints
 
 - **Deadline:** none. Reliability comes before speed.
-- **Cost:** no extra cost. The owner must agree before anything that costs money is chosen. There is no set limit on AI usage. Weekly hours are an open question.
+- **Cost:** no extra cost. The owner must agree before anything that costs money is chosen. There is no set limit on AI usage or weekly hours.
 - **Maintenance:** the owner maintains the app with AI help, and reviews every change before it is merged.
 - **Platform:** one web app, built with React, TypeScript, Node.js and SQLite. Both the owner and visitors can use it on a computer or phone. It runs on a self-hosted Linux host behind an outbound tunnel.
 - **Owner access:** until accounts exist, Cloudflare Access protects the real management pages, and the server accepts only the owner. Anyone can open the demo. It has its own read-only database and cannot reach the real one.
@@ -88,6 +88,5 @@ React, TypeScript, Node.js and SQLite are already chosen. Versions and other too
 
 | Question | Who decides | By when |
 | --- | --- | --- |
-| How many hours a week can the owner spend on the project? | Owner | When the roadmap is written |
 | How familiar are visitors with this kind of tool? | Owner | When the screens are designed |
 | Can the required AI review run at no extra cost? If not, which option does the owner approve? | Owner | When the automatic review is set up |
