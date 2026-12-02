@@ -77,10 +77,11 @@ src/
 ```
 
 - `domain` imports nothing outside itself: no framework or package, no `node:` module, no environment variables, system clock or random source. The date and ids are passed in. This includes `SharedManga`, which chooses what visitors can see.
-- `application` can import `domain`, but not React, HTTP or SQLite code. It defines the storage interfaces, including a read-only one for the demo with no way to save.
-- `infrastructure` holds all SQLite code: storage, database changes and backups. It does not import React or HTTP code.
+- `domain` defines the repository interface that loads and saves a whole `MangaList`, and a read-only one for the demo with no way to save.
+- `application` can import `domain`, but not React, HTTP or SQLite code. Screens that only show data can use read models: `application` defines their interfaces, and they do not go through `MangaList`.
+- `infrastructure` holds all SQLite code: it implements the repository and read-model interfaces, and runs database changes and backups. It does not import React or HTTP code.
 - `interface/http` checks access tokens with jose, checks input and calls use cases. It contains no SQL or second copy of the rules.
-- Call: `interface/web` imports neither `domain` nor storage code. It uses only the API's response types, so the rules run only on the server.
+- `interface/web` imports neither `domain` nor storage code. It uses only the API's response types, so the rules run only on the server. This is our choice, not a standard rule: it keeps the domain code out of the browser.
 - `dependency-cruiser` checks the import rules, and lists the framework and storage packages as forbidden in `domain`.
 - Tests and reviews check the rest, such as rules written a second time.
 

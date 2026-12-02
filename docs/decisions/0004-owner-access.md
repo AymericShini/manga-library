@@ -33,14 +33,14 @@ Public, demo and owner routes are separate route groups, with separate response 
 ### Owner access
 
 - **Cloudflare Access:** protects `/manage`, `/manage/*` and `/api/manage/*`. In phase 1, its policy allows only the owner. The owner manages it by hand in Cloudflare. The owner's sign-in method is chosen when Access is set up.
-- **One owner group, refused by default:** every request whose path starts with `/manage` or `/api/manage` goes through the owner route group. This includes the `/manage` page, its built page files, unknown paths below it, and errors. The server matches paths the same way for every spelling. A request that reaches an owner path in another way, such as with different letter case, extra slashes, `..` or encoded characters, is refused or not found. It never reaches the page or the data.
+- **One owner group, refused by default:** every request whose path starts with `/manage` or `/api/manage` goes through the owner route group. This includes the `/manage` page, unknown paths below it, and errors. The page's scripts, styles and icons are the shared built files, which are public and contain no list data. The server matches paths the same way for every spelling. A request that reaches an owner path in another way, such as with different letter case, extra slashes, `..` or encoded characters, is refused or not found. It never reaches the page or the data.
 - **Order of checks:** the access check runs when the request arrives, before the body is read. It checks the token, then the origin and content type for changes. Only then is the body read and checked.
 - **Token:** the server reads the token only from the `Cf-Access-Jwt-Assertion` header. It refuses a request with no header, more than one, or only the `CF_Authorization` cookie. It accepts only RS256 signatures from Cloudflare's keys, and checks the issuer, audience, expiry and not-before time, with a small fixed allowance for clock differences. The token must have an email. After removing spaces at the start and end and ignoring letter case, the email must equal the owner's email.
 - **Signing keys:** Cloudflare changes them every six weeks by default, and old keys work for seven more days. The server gets the current keys from Cloudflare, keeps them for a limited time, and uses the token's key ID to choose the right one. A token with an unknown key ID can make the server fetch the keys again only after a fixed waiting time, so outside requests cannot make it fetch keys on every request. No key is built into the app.
 - **If a check fails or cannot be completed:** the server refuses the request. This includes when the token's key is not in the stored keys and the server cannot get it.
 - **Other people:** being allowed by Cloudflare is not enough. In phase 1, the server accepts only the owner's email on real owner addresses. Access for other people waits for phase 3.
 - **Changes:** every owner request that is not GET or HEAD must have an `Origin` header equal to the app's public address, and the `application/json` content type. Otherwise it is refused. A request without `Origin` is refused. Cross-origin access is off.
-- **Caching:** owner, demo and list responses use `Cache-Control: no-store`, and Cloudflare must not cache them.
+- **Caching:** owner responses, demo responses and public responses with list data use `Cache-Control: no-store`, and Cloudflare must not cache them.
 - **Settings:** the app does not start if a required setting is missing, including the owner's email and the app's public address. The owner's email has no default in production and is never in the repository, Docker image or logs. Tokens are never logged.
 - **Development:** a production build has no way to turn off the access check or use a made-up owner. Local development can use a made-up owner, but only in a development build that accepts connections from that computer alone. Even then, it refuses any request with a `Cf-Access-Jwt-Assertion`, `Cf-Connecting-IP`, `Forwarded` or `X-Forwarded-For` header, because a tunnel on the same computer would make internet requests look local. Tests use tokens signed with test keys, and the same checking code as production.
 
@@ -53,7 +53,7 @@ Public, demo and owner routes are separate route groups, with separate response 
 - `/api/demo/*` accepts only GET and HEAD. Any other method is refused before a route runs. Demo routes do not write anything.
 - The page always shows **Demo user: view only** and has no controls for changing data.
 - The demo list is private. Its preview shows what visitors would see, and its links go to `https://example.com/`. Search engines are asked not to index `/login` or `/demo`.
-- Call: the demo has no request limit in phase 1, because it is read-only, small and made up. Add one if the demo is abused.
+- The demo has no request limit in phase 1, because it is read-only, small and made up. Add one if the demo is abused.
 
 ## Options considered
 
@@ -87,7 +87,7 @@ Public, demo and owner routes are separate route groups, with separate response 
 - **New routes:** a new owner route without the access check must fail a test.
 - **Key changes:** accept a valid token signed with a new test key after a key change. Refuse a token signed with an unknown key. Check that many tokens with unknown keys do not make the server fetch keys more than once in the waiting time.
 - **Changes:** refuse owner changes without `Origin`, from another origin, or without JSON.
-- **Caching:** owner, demo and list responses use `no-store`.
+- **Caching:** owner responses, demo responses and public responses with list data use `no-store`.
 - **Settings:** check that the app does not start without its required settings. Check that production cannot use the development owner. Check that development cannot use it when other computers can connect, or when a request has one of the Cloudflare or forwarding headers above.
 - **Demo:**
   - Use a different made-up name in each database to show that demo responses come only from the demo database, even with a valid owner token.
@@ -105,7 +105,7 @@ Public, demo and owner routes are separate route groups, with separate response 
   - Check that the public page, login page and demo work signed out, and that the demo ignores the owner's token.
   - To test the server's own check, temporarily allow that other email in Cloudflare and make sure the server still refuses it. Then remove that email and check that Cloudflare refuses it too.
   - Without going through Cloudflare, check that the server refuses owner requests that have no valid token.
-  - Check that owner, demo and list responses are not cached.
+  - Check that owner responses, demo responses and public responses with list data are not cached.
 
 **Revisit:** before phase 3, if anyone other than the owner needs access to the real list, or if Cloudflare changes how its paths or tokens work.
 

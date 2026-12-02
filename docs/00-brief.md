@@ -74,8 +74,8 @@ If the app is wrong for a day, the owner could lose track of their reading, or p
   - The list starts private. New and imported manga are public unless the owner makes them private, but nobody else can see them while the list is private.
   - Publishing the list needs confirmation after the owner sees exactly what will be shared. While the list is public, adding one public manga, making one manga public, or using Undo to make a manga public again takes effect right away.
   - Restoring a backup always leaves the list private until the owner publishes it again. After the whole host is restored from a backup, it stays disconnected from the network until the app has made its list private.
-  - Opening a link never changes progress. Read on updates automatically only when a higher last-read number is saved with the same unit and the owner has not changed the date.
-  - An import only runs while the list is private. It adds every new manga or none, and never replaces an existing one.
+  - Opening a link never changes progress. Read on updates automatically only when a higher last-read number is saved with the same unit and the owner has not changed the date, or when an edit is undone.
+  - An import only runs while the list is private. It adds all new manga together or none, and never replaces an existing one. If any item is invalid, it adds nothing and says which items are wrong and why.
   - A change based on an old version never overwrites a newer one.
 - **Expected size after one year:** up to about 500 manga and 100 visitors a week. These are test targets, not limits. One import of 1,000 items is also tested. New targets are set before phase 3.
 - **Availability:** there is no downtime target, and phase 1 has no downtime alerts. The owner will follow written recovery steps, which are tested before real data is added. If a change cannot be saved, what they typed stays on the open page.
@@ -88,6 +88,6 @@ React, TypeScript, Node.js and SQLite are already chosen. Versions and other too
 
 | Question | Who decides | By when |
 | --- | --- | --- |
-| How many hours a week can the owner spend on the project? | Owner | B5 (roadmap) |
-| How familiar are visitors with this kind of tool? | Owner | B6 (UI direction) |
-| Can the required AI review run at no extra cost? If not, which option does the owner approve? | Owner | D8 (AI review setup) |
+| How many hours a week can the owner spend on the project? | Owner | When the roadmap is written |
+| How familiar are visitors with this kind of tool? | Owner | When the screens are designed |
+| Can the required AI review run at no extra cost? If not, which option does the owner approve? | Owner | When the automatic review is set up |

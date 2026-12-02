@@ -12,7 +12,7 @@ The only vocabulary used in code, tests, issues and UI. No synonyms.
 | Manga | List | One title the owner follows in the list. |
 | Name | List | What the owner calls a manga. It is unique in the list. |
 | Unit | List | What last read counts, in this order: `Chapter`, `Volume`. |
-| Last read | List | The number of the last chapter or volume the owner finished, as entered after outer spaces are removed. It is not the next one to read. |
+| Last read | List | The number of the last chapter or volume the owner finished, as entered after outer whitespace (Unicode `White_Space`) is removed. It is not the next one to read. |
 | Link | List | The web address used to open the last-read page. `ReadingLink` in code. |
 | Number marker | List | Exactly `XXX`, in capitals, anywhere in a link. It is replaced by the last-read number when the link is opened. |
 | Site | List | The host name in a manga's link. It is not stored separately. |
@@ -28,5 +28,6 @@ The only vocabulary used in code, tests, issues and UI. No synonyms.
 | Import | List | To add manga from a file after the owner has checked a preview. It never replaces manga already in the list. |
 | Import preview | List | What an import would add or skip, and any errors, shown before the owner confirms it. |
 | Undo | List | To reverse the owner's latest edit or visibility change to one manga. |
+| Backup | List | A checked copy of the saved data, made every day while the app is running. |
 | Restore | List | To replace the saved data with a backup. The list is private afterward. |
 | Version | List | A hidden value that goes up each time a manga changes, used to refuse changes based on old data. |
