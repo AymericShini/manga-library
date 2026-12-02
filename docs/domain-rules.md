@@ -12,7 +12,7 @@ All of these rules belong to the `list` context. `docs/decisions/0003-one-list-a
 | R-LIST-004 | A link is a valid `http` or `https` web address, wherever its number markers are. | ReadingLink |
 | R-LIST-005 | Opening a link replaces every number marker (`XXX` in capitals) in its original text with the last-read text, and changes nothing else in the link. | ReadingLink |
 | R-LIST-006 | Opening a link does not change any saved data, including versions. | MangaList |
-| R-LIST-007 | When a higher last-read number is saved with the same unit and the owner has not changed the date, Read on becomes today in the owner's time zone. | Manga |
+| R-LIST-007 | When a higher last-read number is saved with the same unit and the owner has not changed the date, Read on becomes today's date on the owner's device. | Manga |
 | R-LIST-008 | Read on changes automatically only as described in R-LIST-007, or when an edit is undone (R-LIST-018). | Manga |
 | R-LIST-009 | A Read on value changed by the owner, whether a date or unknown, is kept even if it is the same as the old value. | Manga |
 | R-LIST-010 | Visitors can see a manga only when both the list and that manga are public. | MangaList |
