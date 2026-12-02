@@ -29,12 +29,16 @@ Address: `/demo`. Anyone, read-only, with made-up data. Slice 21.
 - The made-up manga include every status, both units, both visibilities, favorites and non-favorites, and unknown dates.
 - The page asks search engines not to index it.
 
+## Phone
+
+On a phone, the demo uses the cards from `management.md`, read-only: Favorite and Visibility are words, and each card has only **Open**. **Sort**, **Columns**, **Preview public page** and **Leave the demo** are above the cards, with the label **Demo user: view only**.
+
 ## States
 
 | State | What demo users see |
 | --- | --- |
 | Loading | `Loading the demo…` |
-| Error | `The demo could not be loaded. Try again later.` with **Retry** and **Leave the demo**. |
+| Error | `Error: The demo could not be loaded. Try again later.` with **Retry** and **Leave the demo**. |
 
 ## Keyboard
 

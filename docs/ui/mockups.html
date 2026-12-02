@@ -181,8 +181,8 @@ function formCard(m, title, adding = false, publicList = false) {
     <div class="field"><label for="k">Link</label><input id="k" value="${adding ? "https://" : "https://site.example/one-title/chapter-XXX"}"></div>
     <div class="grid2"><div class="field"><span class="name">My status</span>${select(["Reading", "Paused", "Dropped", "Not set"], adding ? "Not set" : m.my, "My status")}</div>
       <div class="field"><span class="name">Manga status</span>${select(["Active", "Hiatus", "Finished", "Not set"], adding ? "Not set" : m.status, "Manga status")}</div></div>
-    <div class="grid2"><div class="field"><label for="ro2">Read on</label><input id="ro2" placeholder="Unknown" value="${v(m.readOn)}"></div>
-      <div class="field"><label for="lr2">Latest release</label><input id="lr2" placeholder="Unknown" value="${v(m.latest)}"></div></div>
+    <div class="field"><label for="ro2">Read on</label><div style="display:flex;gap:var(--space-2)"><input id="ro2" placeholder="Unknown" value="${v(m.readOn)}"><button>Clear</button></div></div>
+    <div class="field"><label for="lr2">Latest release</label><div style="display:flex;gap:var(--space-2)"><input id="lr2" placeholder="Unknown" value="${v(m.latest)}"><button>Clear</button></div></div>
     <div class="row-between"><span class="name">Favorite</span>${toggle(!adding && m.fav, "Yes", "No", "Favorite")}</div>
     ${adding ? `<div class="row-between"><span class="name">Visibility</span>${toggle(true, "Public", "Private", "Public")}</div>
       ${publicList ? `<p class="secondary" style="margin:0">Your list is public. A Public manga is visible to visitors as soon as you save it.</p>` : ""}` : ""}
@@ -253,7 +253,7 @@ const views = {
     <div class="buttons"><button>Cancel</button><button class="primary">Add 3 manga</button></div>`, true),
   "import-error-phone-light": () => managementPage({ privateList: true }) + dialog(`<h2 id="dlg">Import preview: list.json</h2>
     <div class="notice error" role="alert">${errIcon}<div><strong>Error: nothing can be added.</strong> Fix these 2 items in the file, then choose it again.</div></div>
-    <ul><li>Item 5, Silver Tide: favorite must be true, false or empty.</li><li>Items 7 and 9, One Title: the same name appears twice.</li></ul>
+    <ul><li>Item 5, Silver Tide: favorite must be true, false or left out.</li><li>Items 7 and 9, One Title: the same name appears twice.</li></ul>
     <div class="buttons"><button class="focused">Choose another file</button><button>Cancel</button></div>`),
   "login-desktop-light": () => loginPage(),
   "login-phone-light": () => loginPage(),

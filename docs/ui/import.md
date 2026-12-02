@@ -35,6 +35,7 @@ Part of the management page. Slices 19, 20 and 22.
 | 3  | Moon Garden                                                         |
 |                                                                          |
 | New manga are Public, with both statuses Not set and both dates unknown. |
+| A missing favorite means No.                                             |
 |                                     [Cancel]  [Add 3 manga]              |
 +--------------------------------------------------------------------------+
 ```
@@ -54,7 +55,7 @@ Part of the management page. Slices 19, 20 and 22.
 |                                   |
 | Item 5, Silver Tide:              |
 |  favorite must be true, false or  |
-|  empty.                           |
+|  left out.                        |
 | Items 7 and 9, One Title:         |
 |  the same name appears twice.     |
 |                                   |
@@ -64,6 +65,8 @@ Part of the management page. Slices 19, 20 and 22.
 
 - Every error names the item number, the name if it has one, and the reason.
 - File errors: `This file is larger than 1 MB.`, `This file has more than 1,000 items.`, `This file is not a list of manga in JSON.`
+
+On a phone, the preview shows each item as a card with its number, name, last read, a Unit select and favorite, then the skipped items and the buttons.
 
 ## Confirming
 

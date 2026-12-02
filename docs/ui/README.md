@@ -9,16 +9,16 @@ The text files in this folder are the source of truth for every screen. [DESIGN.
 | Sharing the list: summary, preview, publishing | [sharing.md](sharing.md) | 12, 13, 15, 22 |
 | Importing a list | [import.md](import.md) | 19, 20, 22 |
 | Public page | [public.md](public.md) | 14, 16 |
-
-Slice 17 (daily backups) and slice 18 (restore) have no screen. Backups are the maintainer's job and are never shown in the app.
 | Login page | [login.md](login.md) | 1, 21 |
 | Read-only demo | [demo.md](demo.md) | 21 |
+
+Slice 17 (daily backups) and slice 18 (restore) have no screen. Backups are the maintainer's job and are never shown in the app.
 
 There is no Alert column in phase 1. Alerts are planned for phase 2.
 
 ## Images
 
-[`mockups.html`](mockups.html) draws every view from made-up data and `tokens.css`, with no network access or other files. Open it with `?view=` and an image name without `.png`. The images in `images/` were saved from it with a headless browser, at 1440 by 900 CSS pixels for desktop and 375 by 812 for phone. Views ending in `-dark` use the dark colors.
+[`mockups.html`](mockups.html) draws every view from made-up data. It needs no network access, and loads no file except `tokens.css`. Open it with `?view=` and an image name without `.png`. The images in `images/` were saved from it with a headless browser, at 1440 by 900 CSS pixels for desktop and 375 by 812 for phone. Views ending in `-dark` use the dark colors.
 
 | View | Shows |
 | --- | --- |
@@ -40,7 +40,7 @@ Run on 2026-12-02 in a browser, on every view of `mockups.html`:
 
 - **Contrast:** a script read the computed colors of every text, control boundary, switch track and thumb, icon and focus outline, and the background each one is on. It checked 1,476 pairs in light mode and 1,476 in dark mode. None failed. The lowest values were:
   - text: 4.7:1 in both modes, for white text on the main action color (limit 4.5:1);
-  - control boundaries, switches, icons and focus outlines: 3.72:1 in light mode and 3.53:1 in dark mode (limit 3:1). Row lines and panel borders are decorative and not checked.
+  - control boundaries, switches, icons and focus outlines, against every surface they appear on: 3.72:1 in light mode and 3.53:1 in dark mode (limit 3:1). Row lines and panel borders are decorative and not checked.
 - **The check works:** making secondary text `#9a9ea6` made it report 109 failures. With the real color, it reported none.
 - **Width:** at 1440 by 900 and at 375 by 812, no view scrolls sideways, no control is cut off, and Save and Cancel are visible. The management table scrolls inside its own area when it does not fit.
 - **Images:** every image was opened and compared with its text file.

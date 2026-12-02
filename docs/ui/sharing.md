@@ -17,17 +17,19 @@ The number counts manga visitors can see now. While the list is private, it is a
 
 ```text
 +-----------------------------------------------------------------+
-| Public page preview                                    [Close]  |
+| Public page preview                                             |
 | Your list is Private, so visitors see:                          |
 |   "There is no public list here."                               |
 | If you make it public, visitors will see these 12 manga:        |
 | Name        | Last read  | My status | Manga status | Favorite  |
 | Moon Garden | 41         | Reading   | Active       | Yes       |
 | ...                                                             |
+|                                                       [Close]   |
 +-----------------------------------------------------------------+
 ```
 
 - When the list is public, the first line says `Your list is Public, so visitors see these 12 manga:` and the second part is not shown.
+- When the list is public but no manga is public, the preview says `Your list is Public, but no manga is public, so visitors see: "There is no public list here."`
 - Units, links, sites, dates and private manga are never in the preview, because visitors never receive them.
 
 ## Publishing the list (phone)

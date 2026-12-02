@@ -12,7 +12,8 @@ Address: `/`. Anyone, read-only. Slices 14 and 16.
 | Name ^        | Last read    | My status | Manga status | Favorite        |
 | Iron Orchard  | 3            | Reading   | Active       | Yes             |
 | Moon Garden   | 41           | Reading   | Active       | Yes             |
-| Paper Lantern | 12           | Paused    | Hiatus       | No              |
+| One Title     | 69.1         | Paused    | Hiatus       | No              |
+| Quiet Harbor  | 205          | Not set   | Not set      | No              |
 +---------------------------------------------------------------------------+
 ```
 
@@ -46,7 +47,7 @@ Address: `/`. Anyone, read-only. Slices 14 and 16.
 | Loading | `Loading…` |
 | The list changed | The page checks every 30 seconds, and when its tab becomes active again, and updates by itself. The status area says `The list was updated.` If the list became private, the page says `There is no public list here.` |
 | Private list, or no public manga | `There is no public list here.` The two cases look and respond exactly the same. |
-| Error | `This page could not be loaded. Try again later.` with **Retry**. No internal details. |
+| Error | `Error: This page could not be loaded. Try again later.` with **Retry**. No internal details. |
 
 ## Keyboard
 

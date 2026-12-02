@@ -15,7 +15,7 @@ The edit row has a second line for Link, Read on and Latest release, so every fi
 - **Edit** opens the row. The Last read field has focus, with its text selected.
 - Enter in a field saves. Esc cancels after asking if anything changed.
 - Only one row can be edited at a time. Hidden columns are shown until it is saved or canceled.
-- Visibility is not in the edit form. It has its own button.
+- Visibility is not in the edit form. It has its own switch in the table. While a row is being edited, that row shows Visibility as a word only.
 
 ## Adding (phone)
 
@@ -30,8 +30,10 @@ The edit row has a second line for Link, Read on and Latest release, so every fi
 | [https://                       ] |
 | My status        Manga status     |
 | [Not set v]      [Not set v]      |
-| Read on          Latest release   |
-| [Unknown  ]      [Unknown  ]      |
+| Read on                           |
+| [Unknown            ] [Clear]     |
+| Latest release                    |
+| [Unknown            ] [Clear]     |
 | Favorite              (=o) No     |
 | Visibility        (o=) Public     |
 |                                   |

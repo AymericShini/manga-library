@@ -45,7 +45,7 @@ The app follows the system's light or dark setting. Dark is the reference: light
 
 - Spacing follows a 4-pixel step.
 - Buttons, fields and switches have 8-pixel corners, or fully round for switches. Panels and cards have 12-pixel corners.
-- Buttons have about 8 by 14 pixels of padding. Targets are at least 40 CSS pixels high, and 44 on touch screens.
+- Buttons have about 8 by 14 pixels of padding. Targets are at least 40 CSS pixels high, and 44 on touch screens. Inside table rows and headers, compact buttons, switches and sort buttons are smaller, but never less than 24 by 24.
 - Panels have a hairline border. There are no shadows, except a soft one under dialogs to separate them from the page.
 
 ## Components
@@ -62,5 +62,5 @@ The app follows the system's light or dark setting. Dark is the reference: light
 - **Do** keep each view to one filled accent button.
 - **Do** show a value as a word next to its switch.
 - **Don't** put a value and a separate button in the same table cell.
-- **Don't** show Chapter or Volume next to Last read.
+- **Don't** show Chapter or Volume next to Last read in the table or cards. Forms and the import preview show the unit in its own field.
 - **Don't** use color as the only sign of anything.
