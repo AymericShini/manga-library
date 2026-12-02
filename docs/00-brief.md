@@ -60,10 +60,10 @@ If the app is wrong for a day, the owner could lose track of their reading, or p
 - **Data held:** the owner's reading activity, reading links, private manga and, in the app's settings, the owner's email. Phase 1 stores no visitor accounts.
 - **Public data:** only a shared manga's name, unit (chapter or volume), last-read number, my status, manga status and whether it is a favorite. Links, sites, dates, private manga and how many manga are private are never public.
 - **Storage:** the list is in a SQLite database on the host. Verified daily backups are kept on the host, and the latest 14 are kept. The host is backed up too. If its backups are stored on the same hardware, one failure could lose everything. Backups are as private as the database. The owner's email is supplied as a setting when the app runs. It is never in the repository, released app or logs.
-- **Deletion:** data is kept until the owner deletes it. A deleted manga can stay in older daily and host backups until they are deleted.
+- **Deletion:** data is kept until the owner deletes it. A deleted manga can stay in older daily backups and backups of the whole host until they are deleted.
 - **Demo data:** all demo manga are made up and kept in a separate database. Nothing comes from the owner's list.
 - **Development:** only made-up data is used. The real list is never committed, used in tests, put in logs, or sent to a model or other service.
-- **Before real data is added:** the live checks for owner access, the exact public responses and caching must pass, and both a daily backup and a host backup must be restored successfully, with the list private before the restored app can be reached.
+- **Before real data is added:** the live checks for owner access, the exact public responses and caching must pass, and both a daily backup and a backup of the whole host must be restored successfully. The restored host stays disconnected from the network until its list is private.
 
 ## Shape
 
@@ -73,7 +73,7 @@ If the app is wrong for a day, the owner could lose track of their reading, or p
   - The whole list and each manga have their own public or private setting. Visitors can see a manga only when both are public.
   - The list starts private. New and imported manga are public unless the owner makes them private, but nobody else can see them while the list is private.
   - Publishing the list needs confirmation after the owner sees exactly what will be shared. While the list is public, adding one public manga, making one manga public, or using Undo to make a manga public again takes effect right away.
-  - Restoring a backup always leaves the list private until the owner publishes it again. After a host backup is restored, the app cannot be reached until its list is private.
+  - Restoring a backup always leaves the list private until the owner publishes it again. After the whole host is restored from a backup, it stays disconnected from the network until the app has made its list private.
   - Opening a link never changes progress. Read on updates automatically only when a higher last-read number is saved with the same unit and the owner has not changed the date.
   - An import only runs while the list is private. It adds every new manga or none, and never replaces an existing one.
   - A change based on an old version never overwrites a newer one.

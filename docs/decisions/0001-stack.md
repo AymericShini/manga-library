@@ -1,6 +1,6 @@
 # 0001. Build one Node.js app with React, Fastify and SQLite
 
-Date: 2026-12-01
+Date: 2026-12-02
 Status: accepted
 
 ## Context
@@ -17,7 +17,7 @@ Versions were checked on 2026-12-01. Releases at least 21 days old are preferred
 
 ## Decision
 
-Build one app in one repository. One Node.js process serves both the pages and the API. Each slice builds its pages, API, rules and storage together, and pages never use fake data or fake endpoints.
+Build one app in one repository. One Node.js process serves both the pages and the API. Each feature builds its pages, API, rules and storage together, and pages never use fake data or fake endpoints.
 
 ### Tools
 
@@ -45,10 +45,13 @@ Each version links to its source.
 | Lint | eslint [10.14.0](https://www.npmjs.com/package/eslint/v/10.14.0) | 2026-10-30 |
 | TypeScript lint rules | typescript-eslint [8.72.2](https://www.npmjs.com/package/typescript-eslint/v/8.72.2) | 2026-11-09 |
 | Format | prettier [3.9.10](https://www.npmjs.com/package/prettier/v/3.9.10) | 2026-10-10 |
-| Docker image | [`node:26.13.1-trixie-slim`](https://hub.docker.com/_/node), run as its non-root `node` user and pinned by digest in C1 | Last updated 2026-11-24 |
+| Test coverage | @vitest/coverage-v8 [5.1.0](https://www.npmjs.com/package/@vitest/coverage-v8/v/5.1.0), matching Vitest | 2026-11-02 |
+| Rule coverage | A small project script that lists rule ids no test name mentions (`docs/standards/testing.md`) | Not a package |
+| Secret scanning | GitHub's built-in secret scanning and push protection for this repository | A service with no fixed version |
+| Docker image | [`node:26.13.1-trixie-slim`](https://hub.docker.com/_/node), run as its non-root `node` user and pinned by digest at the first install | Last updated 2026-11-24 |
 | CI | Standard GitHub-hosted Linux runners, x64 and arm64 ([free for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions)) | A service with no fixed version |
 
-B6 chooses the UI library. C1 pins matching type packages, such as the types for Node.js and React, using the same version rules.
+The UI library is chosen when the screens are designed. The first install pins matching type packages, such as the types for Node.js and React, using the same version rules.
 
 **Other support dates:**
 
@@ -66,32 +69,40 @@ src/
     application/     Use cases
     infrastructure/  Storage: all SQLite code
     interface/
-      http/          Server: HTTP routes
+      http/          Server: route groups and access checks
+        public/      the public page's API
+        demo/        the read-only demo's API
+        owner/       the owner's API and page
       web/           Pages: React
 ```
 
-- `domain` imports nothing outside itself. `application` can import `domain`, but not React, HTTP or SQLite code.
-- `infrastructure` does not import React or HTTP code. `interface/http` contains no SQL or second copy of the rules. `interface/web` does not import storage code.
-- `dependency-cruiser` checks the import rules. Tests and reviews check the rest, such as rules written a second time.
+- `domain` imports nothing outside itself: no framework or package, no `node:` module, no environment variables, system clock or random source. The date and ids are passed in. This includes `SharedManga`, which chooses what visitors can see.
+- `application` can import `domain`, but not React, HTTP or SQLite code. It defines the storage interfaces, including a read-only one for the demo with no way to save.
+- `infrastructure` holds all SQLite code: storage, database changes and backups. It does not import React or HTTP code.
+- `interface/http` checks access tokens with jose, checks input and calls use cases. It contains no SQL or second copy of the rules.
+- Call: `interface/web` imports neither `domain` nor storage code. It uses only the API's response types, so the rules run only on the server.
+- `dependency-cruiser` checks the import rules, and lists the framework and storage packages as forbidden in `domain`.
+- Tests and reviews check the rest, such as rules written a second time.
 
 ### Data and hosting
 
-- The app runs in one Docker container on a self-hosted Linux host behind an outbound tunnel. The host can run the daily backup.
+- The app runs in one Docker container on a self-hosted Linux host behind an outbound tunnel. The tunnel runs as a separate container, on a private network with the app. Only the tunnel can reach the app.
+- The host runs the daily backup. Backups are kept outside the app's container.
 - The owner's SQLite file is on a persistent local disk outside the container. Only one copy of the app runs at a time.
 - The demo has its own read-only SQLite file, made when the app is built (see `0004-owner-access.md`).
 - The app makes and checks a backup before each database change. If a change fails, the app does not start with a partly changed database.
 - Every database change has a tested way to undo it. If undoing it would lose data, the steps for going back are written and tested instead.
-- **Docker is not needed on the development computer.** The app and tests run directly on Node.js with real, temporary SQLite files. From D7, GitHub Actions builds and tests the production container for every pull request. Container problems take longer to investigate this way. Installing Docker for development is a new decision for the owner.
+- **Docker is not needed on the development computer.** The app and tests run directly on Node.js with real, temporary SQLite files. Once CI is set up, GitHub Actions builds and tests the production container for every pull request. Container problems take longer to investigate this way. Installing Docker for development is a new decision for the owner.
 
 ### Accounts
 
 | Account | Purpose | Cost | Sign in |
 | --- | --- | --- | --- |
-| GitHub | Code, pull requests and CI | Free for this public repository with standard runners | Already set up in A2 |
-| Cloudflare | Owner access and hosting connection | No extra cost is allowed. Confirm the free plan and its user limit before setup. If it would cost money, stop and ask the owner. | E1 |
-| AI review model | Automatic reviews of pull requests. The app itself uses no model. | Not chosen or priced yet. D8 compares the options. Nothing paid is used without the owner's agreement. | D8 |
+| GitHub | Code, pull requests and CI | Free for this public repository with standard runners | Already set up |
+| Cloudflare | Owner access and hosting connection | No extra cost is allowed. Confirm the free plan and its user limit before setup. If it would cost money, stop and ask the owner. | When the app first goes online |
+| AI review model | Automatic reviews of pull requests. The app itself uses no model. | Not chosen or priced yet. The options are compared when the automatic review is set up. Nothing paid is used without the owner's agreement. | When the automatic review is set up |
 
-No npm or Docker Hub account is planned, because their packages and images are public. The deployment plan decides how the image reaches the host. If that needs another account, it is added here first. Secrets are never written in this repository.
+No npm or Docker Hub account is planned, because their packages and images are public. Secret scanning is part of the GitHub account. Check when CI is set up that it costs nothing for this public repository. The plan for going online decides how the image reaches the host. If that needs another account, it is added here first. Secrets are never written in this repository.
 
 ## Options considered
 
@@ -112,6 +123,7 @@ No npm or Docker Hub account is planned, because their packages and images are p
 - **dependency-cruiser (chosen):** checks the whole import graph, and `docs/standards/ddd.md` names it. **eslint-plugin-boundaries 7.4.2** (2026-11-05) would check boundaries as part of linting.
 - **ESLint, typescript-eslint and Prettier (chosen):** typescript-eslint can use TypeScript's types to find mistakes such as unhandled promises. **Biome 2.6.6** (2026-11-06) is one faster tool, but its type-aware checks were not tested.
 - **`node:26.13.1-trixie-slim` (chosen):** an official image for amd64 and arm64/v8. The **`26.13.1-alpine`** image is smaller, but uses a different C library (musl). **`26.13.1-bookworm-slim`** uses an older Debian release.
+- **Coverage and secret scanning (chosen):** @vitest/coverage-v8 is Vitest's own coverage package. GitHub's secret scanning needs no extra tool. A separate scanner such as **gitleaks** would be one more tool to install and update.
 - **Standard GitHub runners (chosen):** **larger runners** cost money, even for public repositories.
 - **One app and process (chosen):** **separate apps for the pages and API** would add another deployment and more access settings, with no benefit for a list this small.
 
@@ -122,15 +134,15 @@ The licenses recorded for the chosen packages are MIT or Apache-2.0, except @axe
 - **Easier:** there is one app to run, update and protect. The database needs no separate server or extra package, and the domain layer depends on no tools.
 - **Harder:** only one copy of the app can run at a time. `node:sqlite` can still change, Vite and Vitest need regular updates, and TypeScript 7 must wait. We maintain the code that runs database changes.
 
-**Check in C1, on Windows:**
+**Follow-up checks at the first install, on Windows:**
 
 1. **All packages:** check again for security fixes to Node.js, the Docker image and every package. After the first install, run `npm audit` on the full lockfile and check the licenses. Ask the owner about any license that is not MIT, Apache-2.0 or another similar license.
-2. **Fastify on Node.js 26:** Fastify 5's support table lists Node.js 20 and 22, but not 24 or 26. Test routes, access hooks, headers and static files. If anything fails, the owner chooses another supported Node.js or server version, and this decision is updated first. Moving to Node.js 24 would not solve the missing support listing.
-3. **`node:sqlite`:** test transactions, refused writes in read-only mode, online backup while data changes, and restore. If it fails, check that better-sqlite3 installs on Windows without build tools, then update this decision before using it. All SQLite code stays in `infrastructure`, so the rules do not change.
-4. **The tools together:** test TypeScript 6.0.3 with every tool that uses it. Test Stryker 10.1.1 with Vitest 5.1.0, both on selected files and on the whole domain layer. If anything fails, use a settled version that works and update this decision. Replacing a tool needs the owner's agreement. The extra requirements of @vitejs/plugin-react 6.3.0 are all optional.
+2. **Fastify on Node.js 26:** Fastify 5's support table lists Node.js 20 and 22, but not 24 or 26. Test routes, access hooks, headers and static files. If anything fails, the owner chooses before any feature is built, and this decision is updated first. The options are Node.js 22, which Fastify lists but is only supported until 2027-04-30, or Hono or Express, which have no route list like Fastify's for the access test. Moving to Node.js 24 would not solve the missing support listing.
+3. **`node:sqlite`:** test transactions, refused writes in read-only mode, online backup while data changes, and restore. If it fails, check that better-sqlite3 installs on Windows without build tools, then update this decision before using it. This is decided before any real data is saved, because changing it later would need a backup and restore test. All SQLite code stays in `infrastructure`, so the rules do not change.
+4. **The tools together:** test TypeScript 6.0.3 with every tool that uses it. Test Stryker 10.1.1 with Vitest 5.1.0, both on selected files and on the whole domain layer. If anything fails, use a settled version that works and update this decision. For Stryker, that can mean Vitest 4.1, which still gets important fixes. Replacing a tool needs the owner's agreement, and tier 2 still needs mutation tests. The extra requirements of @vitejs/plugin-react 6.3.0 are all optional.
 5. **Route list:** check that it includes static files and automatic HEAD routes. If not, serve the pages another way that a test can check, with the same access check on every owner route.
 
-**Check in D7, when CI is set up and before any feature slice:** repeat checks 2 and 3 on x64 and arm64 Linux. Then build and run the production Docker image as a non-root user on both. For checks 2 and 3, follow the same steps if one fails. If the image fails, fix it or choose another one before continuing, and update this decision. Rebuild and update the image when security fixes are released.
+**Follow-up checks when CI is set up, before any feature is built:** repeat checks 2 and 3 on x64 and arm64 Linux. Then build and run the production Docker image as a non-root user on both. For checks 2 and 3, follow the same steps if one fails. If the image fails, fix it or choose another one before continuing, and update this decision. Rebuild and update the image when security fixes are released.
 
 **Revisit:**
 

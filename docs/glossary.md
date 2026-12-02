@@ -8,7 +8,7 @@ The only vocabulary used in code, tests, issues and UI. No synonyms.
 | Visitor | List | Anyone looking at the public page. They can only read it. |
 | Demo user | List | Anyone using the demo. They can look at the demo list but not change it, and they do not have an account. |
 | Demo list | List | A private list of made-up manga that demo users can see. It is kept apart from the owner's list and is never copied from it. |
-| List | List | The owner's collection of manga, with its own visibility. `MangaList` in code. |
+| List | List | A collection of manga, with its own visibility. `MangaList` in code. The owner has one real list, and the demo has one made-up list. |
 | Manga | List | One title the owner follows in the list. |
 | Name | List | What the owner calls a manga. It is unique in the list. |
 | Unit | List | What last read counts, in this order: `Chapter`, `Volume`. |
