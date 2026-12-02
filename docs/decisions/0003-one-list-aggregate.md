@@ -16,7 +16,7 @@ Phase 1 has one bounded context, `list`, so it does not need a context map. Seve
 
 ## Decision
 
-One aggregate, `MangaList`, owns the list's visibility and all its `Manga`. It is the only aggregate in phase 1.
+One aggregate, `MangaList`, owns the list's visibility and all its `Manga`. It is the only type of aggregate in phase 1. The owner's list and the read-only demo list are two separate `MangaList` aggregates, in separate databases.
 
 - `Manga` is an entity inside `MangaList`. `LastRead`, `ReadingLink` and `SharedManga` are value objects. Code outside the aggregate makes changes only through `MangaList`.
 - Changes are saved one at a time. Each one starts a write transaction before it loads the list. In that transaction, it checks any versions the rules require and compares any publish confirmation or import preview with the current list. Only then does it save.
@@ -33,4 +33,4 @@ One aggregate, `MangaList`, owns the list's visibility and all its `Manga`. It i
 - **Easier:** the rules for the whole list are in one place, and an import cannot be partly saved.
 - **Harder:** each change takes more work as the list grows, and public requests load the whole list. The owner agrees on speed targets before the speed tests are written. Those tests use 500 manga, and an import of 1,000.
 - **Tests:** two devices change different manga, two devices add the same name, and a manga changes while the list is being published.
-- **Revisit:** if the list is too slow, or before phase 3, when there will be more than one list and owner.
+- **Revisit:** if the list is too slow, or before phase 3, when there will be more than one real list and owner.
