@@ -1,6 +1,6 @@
 # Roadmap
 
-Phase 1 is built in the slices below, in this order. Slices 1 to 21 are each one pull request. Slice 22 is the step where the owner's real list is added, after the app goes online. Rule ids come from `docs/domain-rules.md`.
+Phase 1 is built in the slices below, in this order. Slices 1 to 21 are each one pull request. Slice 22 is the step where the owner's real list is added, after the app goes online. Rule ids come from `docs/domain-rules.md`. Screens are described in `docs/ui/`.
 
 ## Gates
 
@@ -18,28 +18,28 @@ Phase 1 is built in the slices below, in this order. Slices 1 to 21 are each one
 
 ## Phase 1 slices
 
-1. Only the owner can open the management page. Includes the login page with only **Sign in**. Gate: owner access first. Rules: none.
-2. The owner adds a manga and sees it in the table. Rules: R-LIST-001, R-LIST-002, R-LIST-003, R-LIST-004, R-LIST-014, R-LIST-025, R-LIST-026.
-3. The owner opens the last-read link. Rules: R-LIST-005, R-LIST-006.
-4. The owner edits a manga, and Read on follows its rules. Rules: R-LIST-001, R-LIST-002, R-LIST-003, R-LIST-004, R-LIST-007, R-LIST-008, R-LIST-009, R-LIST-017, R-LIST-026.
-5. The owner keeps what they typed when a save fails, conflicts or their sign-in expires. Rules: R-LIST-017.
-6. The owner undoes an edit. Rules: R-LIST-008, R-LIST-017, R-LIST-018.
-7. The owner marks or unmarks a favorite. Rules: R-LIST-017.
-8. The owner deletes a manga. Rules: R-LIST-017.
-9. The owner sorts by one column and chooses which status comes first. Not set is always last and cannot be chosen first. Rules: none; the status orders are in `docs/glossary.md`.
-10. The owner shows or hides columns. Rules: none.
-11. The owner uses the table as cards on a phone. Rules: none.
-12. The owner makes a manga public or private, and can undo it. Rules: R-LIST-017, R-LIST-019.
-13. The owner previews the shared manga. The preview shows the manga that would be shared, and whether visitors can see them now. Rules: R-LIST-010, R-LIST-011.
-14. Visitors see only the shared manga. Gate: sharing. Rules: R-LIST-010, R-LIST-011, R-LIST-024.
-15. The owner publishes the list after confirming what will be shared, or makes it private. Gate: sharing. Rules: R-LIST-012, R-LIST-013, R-LIST-022.
-16. Visitors sort the shared manga and use cards on a phone. Rules: R-LIST-011.
-17. The owner is warned when there is no recent daily backup. Includes making and checking the daily backups, keeping the latest 14, and the container's backup check. Rules: none.
-18. The owner can restore a backup, and the list is private. Includes the container's restore check. Rules: R-LIST-020.
-19. The owner previews an import and sees every problem. Rules: R-LIST-015, R-LIST-016, R-LIST-021, R-LIST-027.
-20. The owner imports every new manga or none. Includes the test with 1,000 items. Rules: R-LIST-015, R-LIST-016, R-LIST-021, R-LIST-023.
-21. Anyone can try a read-only demo with made-up manga from the login page. Adds **Try the demo** and the demo described in `docs/decisions/0004-owner-access.md`. Gate: demo. Rules: none of its own; the demo list follows every list rule.
-22. The owner adds their real list after the live checks pass. Gates: going online, before real data. Rules: none.
+1. Only the owner can open the management page. Includes the login page with only **Sign in**. Gate: owner access first. Rules: none. Screens: `docs/ui/login.md`, `docs/ui/management.md`.
+2. The owner adds a manga and sees it in the table. Rules: R-LIST-001, R-LIST-002, R-LIST-003, R-LIST-004, R-LIST-014, R-LIST-025, R-LIST-026. Screens: `docs/ui/manga-form.md`, `docs/ui/management.md`.
+3. The owner opens the last-read link. Rules: R-LIST-005, R-LIST-006. Screens: `docs/ui/management.md`.
+4. The owner edits a manga, and Read on follows its rules. Rules: R-LIST-001, R-LIST-002, R-LIST-003, R-LIST-004, R-LIST-007, R-LIST-008, R-LIST-009, R-LIST-017, R-LIST-026. Screens: `docs/ui/manga-form.md`.
+5. The owner keeps what they typed when a save fails, conflicts or their sign-in expires, and the page updates when another device changes the list. Rules: R-LIST-017. Screens: `docs/ui/manga-form.md`, `docs/ui/management.md`.
+6. The owner undoes an edit. Rules: R-LIST-008, R-LIST-017, R-LIST-018. Screens: `docs/ui/management.md`.
+7. The owner marks or unmarks a favorite. Rules: R-LIST-017. Screens: `docs/ui/management.md`.
+8. The owner deletes a manga. Rules: R-LIST-017. Screens: `docs/ui/management.md`.
+9. The owner sorts by one column and chooses which status comes first. Not set is always last and cannot be chosen first. Rules: none; the status orders are in `docs/glossary.md`. Screens: `docs/ui/management.md`.
+10. The owner shows or hides columns. Rules: none. Screens: `docs/ui/management.md`.
+11. The owner uses the table as cards on a phone. Rules: none. Screens: `docs/ui/management.md`.
+12. The owner makes a manga public or private, and can undo it. Rules: R-LIST-017, R-LIST-019. Screens: `docs/ui/sharing.md`, `docs/ui/management.md`.
+13. The owner previews the shared manga. The preview shows the manga that would be shared, and whether visitors can see them now. Rules: R-LIST-010, R-LIST-011. Screens: `docs/ui/sharing.md`.
+14. Visitors see only the shared manga. Gate: sharing. Rules: R-LIST-010, R-LIST-011, R-LIST-024. Screens: `docs/ui/public.md`.
+15. The owner publishes the list after confirming what will be shared, or makes it private. Gate: sharing. Rules: R-LIST-012, R-LIST-013, R-LIST-022. Screens: `docs/ui/sharing.md`.
+16. Visitors sort the shared manga, use cards on a phone, and see changes without reloading. Rules: R-LIST-011. Screens: `docs/ui/public.md`.
+17. Daily backups are made, checked and kept without the owner having to do anything. Includes keeping the latest 14, reporting a failed or missing backup to the maintainer outside the app, and the container's backup check. Rules: none. Screens: none; nothing is shown in the app.
+18. The owner can restore a backup, and the list is private. Includes the container's restore check. Rules: R-LIST-020. Screens: none; it is an operating procedure.
+19. The owner previews an import and sees every problem. Rules: R-LIST-015, R-LIST-016, R-LIST-021, R-LIST-027. Screens: `docs/ui/import.md`.
+20. The owner imports every new manga or none. Includes the test with 1,000 items. Rules: R-LIST-015, R-LIST-016, R-LIST-021, R-LIST-023. Screens: `docs/ui/import.md`.
+21. Anyone can try a read-only demo with made-up manga from the login page. Adds **Try the demo** and the demo described in `docs/decisions/0004-owner-access.md`. Gate: demo. Rules: none of its own; the demo list follows every list rule. Screens: `docs/ui/demo.md`, `docs/ui/login.md`.
+22. The owner adds their real list after the live checks pass. Gates: going online, before real data. Rules: none. Screens: `docs/ui/import.md`, `docs/ui/sharing.md`.
 
 ## Later phases
 

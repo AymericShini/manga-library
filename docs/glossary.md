@@ -23,7 +23,7 @@ The only vocabulary used in code, tests, issues and UI. No synonyms.
 | Latest release | List | The date the owner enters for the newest release, or unknown. |
 | Favorite | List | Whether the owner has marked a manga as a favorite: yes or no. |
 | Visibility | List | Whether a list or manga can be shared, in this order: `Public`, `Private`. A manga is shared only when both it and the list are `Public`. |
-| Shared manga | List | The parts of a public manga that visitors can see while the list is public: name, unit, last read, my status, manga status and favorite. |
+| Shared manga | List | The parts of a public manga that visitors can see while the list is public: name, last read, my status, manga status and favorite. |
 | Publish | List | To change the list's visibility from `Private` to `Public`. |
 | Import | List | To add manga from a file after the owner has checked a preview. It never replaces manga already in the list. |
 | Import preview | List | What an import would add or skip, and any errors, shown before the owner confirms it. |
