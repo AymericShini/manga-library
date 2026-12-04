@@ -14,3 +14,9 @@ playwright-report/
 .stryker-tmp/
 *.sqlite
 *.sqlite-*
+data/
+backups/
+*.db
+*.sqlite3
+*.log
+*.tsbuildinfo
