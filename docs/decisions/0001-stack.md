@@ -42,8 +42,8 @@ Each version links to its source.
 | Accessibility tests | @axe-core/playwright [4.14.0](https://www.npmjs.com/package/@axe-core/playwright/v/4.14.0) | 2026-10-15 |
 | Mutation tests | @stryker-mutator/core [10.1.1](https://www.npmjs.com/package/@stryker-mutator/core/v/10.1.1) and @stryker-mutator/vitest-runner [10.1.1](https://www.npmjs.com/package/@stryker-mutator/vitest-runner/v/10.1.1) | 2026-10-23 |
 | Architecture check | dependency-cruiser [18.7.2](https://www.npmjs.com/package/dependency-cruiser/v/18.7.2) | 2026-11-02 |
-| Lint | eslint [10.14.0](https://www.npmjs.com/package/eslint/v/10.14.0) | 2026-10-30 |
-| TypeScript lint rules | typescript-eslint [8.72.2](https://www.npmjs.com/package/typescript-eslint/v/8.72.2) | 2026-11-09 |
+| Lint | eslint [10.16.0](https://www.npmjs.com/package/eslint/v/10.16.0) | 2026-11-27 |
+| TypeScript lint rules | typescript-eslint [8.74.0](https://www.npmjs.com/package/typescript-eslint/v/8.74.0) | 2026-11-23 |
 | Format | prettier [3.9.10](https://www.npmjs.com/package/prettier/v/3.9.10) | 2026-10-10 |
 | Test coverage | @vitest/coverage-v8 [5.1.0](https://www.npmjs.com/package/@vitest/coverage-v8/v/5.1.0), matching Vitest | 2026-11-02 |
 | Rule coverage | A small project script that lists rule ids no test name mentions (`docs/standards/testing.md`) | Not a package |
@@ -128,12 +128,14 @@ No npm or Docker Hub account is planned, because their packages and images are p
 - **Standard GitHub runners (chosen):** **larger runners** cost money, even for public repositories.
 - **One app and process (chosen):** **separate apps for the pages and API** would add another deployment and more access settings, with no benefit for a list this small.
 
-The licenses recorded for the chosen packages are MIT or Apache-2.0, except @axe-core/playwright. It uses MPL-2.0 and is only used for tests. The licenses of packages they bring in have not been checked.
+The licenses recorded for the chosen packages are MIT or Apache-2.0, except @axe-core/playwright. It uses MPL-2.0 and is only used for tests. The licenses of the packages they bring in were checked at the first install (see Consequences).
 
 ## Consequences
 
 - **Easier:** there is one app to run, update and protect. The database needs no separate server or extra package, and the domain layer depends on no tools.
 - **Harder:** only one copy of the app can run at a time. `node:sqlite` can still change, Vite and Vitest need regular updates, and TypeScript 7 must wait. We maintain the code that runs database changes.
+
+**First install, 2026-12-04:** all five checks below passed on Windows with Node.js 26.13.1, using throwaway scripts kept outside the repository. `npm audit` found a `minimatch` advisory in the lint tools, so eslint moved from 10.14.0 to 10.16.0 and typescript-eslint from 8.72.2 to 8.74.0, which fix it. Both releases are less than 21 days old, which this decision allows for security fixes. typescript-eslint 8.74.0 still needs TypeScript `>=4.8.4 <6.1.0`, so TypeScript stays at 6.0.3. The same advisory remains inside Stryker 10.1.1, which has no fixed release yet. It runs only in development and CI, on our own files, so it is accepted until a fix is released. Licenses outside MIT, Apache-2.0, ISC, BSD and BlueOak are only in development tools, never in the app: MPL-2.0 (axe-core, lightningcss) and CC-BY-4.0 (caniuse-lite data). They are reported to the owner in the first pull request. `react-aria-components` and `jose` are installed by the first slice that uses them.
 
 **Follow-up checks at the first install, on Windows:**
 
