@@ -5,3 +5,12 @@
 !.env.example
 *.pem
 *.key
+node_modules/
+dist/
+coverage/
+reports/
+test-results/
+playwright-report/
+.stryker-tmp/
+*.sqlite
+*.sqlite-*
