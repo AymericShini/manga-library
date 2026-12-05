@@ -74,6 +74,7 @@ test("asking again with the same email gets the same answer", async ({ page }, i
 test("wrong fields are named in words and the first one gets focus", async ({ page }) => {
   await page.goto("/sign-up");
   await page.getByLabel("Email").fill("not-an-email");
+  await page.getByLabel("Display name").fill("x".repeat(41));
   await page.getByRole("button", { name: "Send request" }).click();
   const email = page.getByLabel("Email");
   await expect(email).toBeFocused();
@@ -82,4 +83,69 @@ test("wrong fields are named in words and the first one gets focus", async ({ pa
   await expect(page.getByText("Error: Enter a display name of up to 40 characters.")).toBeVisible();
   await fitsScreen(page);
   await noViolations(page);
+});
+
+test("sending with required fields empty marks each one and sends nothing", async ({ page }) => {
+  const sent: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith("/api/sign-up")) sent.push(request.method());
+  });
+  await page.goto("/sign-up");
+  await page.getByRole("button", { name: "Send request" }).click();
+  const email = page.getByLabel("Email");
+  const name = page.getByLabel("Display name");
+  await expect(email).toBeFocused();
+  await expect(email).toHaveAttribute("aria-invalid", "true");
+  await expect(email).toHaveAccessibleDescription("Error: Enter your email.");
+  await expect(name).toHaveAttribute("aria-invalid", "true");
+  await expect(name).toHaveAccessibleDescription(/Error: Enter a display name\.$/);
+  await expect(email).toHaveCSS(
+    "border-top-color",
+    await page.evaluate(() => {
+      const probe = document.createElement("div");
+      probe.style.color = "var(--color-error)";
+      document.body.append(probe);
+      return getComputedStyle(probe).color;
+    }),
+  );
+  await expect(page.getByLabel("Note for the admin (optional)")).not.toHaveAttribute("aria-invalid", "true");
+  expect(sent).toEqual([]);
+  await email.fill("ana@example.com");
+  await expect(email).not.toHaveAttribute("aria-invalid", "true");
+  await noViolations(page);
+});
+
+test("leaving a required field empty marks it at once, even with nothing typed", async ({ page }) => {
+  await page.goto("/sign-up");
+  const email = page.getByLabel("Email");
+  await email.focus();
+  await expect(email).not.toHaveAttribute("aria-invalid", "true");
+  await page.keyboard.press("Tab");
+  await expect(email).toHaveAttribute("aria-invalid", "true");
+  await expect(email).toHaveAccessibleDescription("Error: Enter your email.");
+  await expect(page.getByText("Email: Error: Enter your email.")).toBeAttached();
+  await expect(page.getByLabel("Display name")).not.toHaveAttribute("aria-invalid", "true");
+});
+
+test("a server error is not blamed on the connection", async ({ page }) => {
+  await page.route("**/api/sign-up", (route) => route.fulfill({ status: 502, body: "Bad Gateway" }));
+  await page.goto("/sign-up");
+  await page.getByLabel("Email").fill("ana@example.com");
+  await page.getByLabel("Display name").fill("Ana");
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(page.getByRole("alert")).toHaveText(
+    "Error: Your request could not be saved. Try again in a few minutes.",
+  );
+  await expect(page.getByLabel("Email")).toHaveValue("ana@example.com");
+});
+
+test("an unreachable server is blamed on the connection", async ({ page }) => {
+  await page.route("**/api/sign-up", (route) => route.abort("internetdisconnected"));
+  await page.goto("/sign-up");
+  await page.getByLabel("Email").fill("ana@example.com");
+  await page.getByLabel("Display name").fill("Ana");
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(page.getByRole("alert")).toHaveText(
+    "Error: Your request could not be sent. Check your connection, then try again.",
+  );
 });
