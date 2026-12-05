@@ -77,3 +77,9 @@ export const RetryIcon = () => (
     <path d="M20 3v5h-5" />
   </Icon>
 );
+
+export const CheckIcon = () => (
+  <Icon size={20}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </Icon>
+);

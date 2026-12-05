@@ -261,6 +261,92 @@ a.quiet-link:hover {
   font-size: var(--font-size-xsmall);
 }
 
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xsmall);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-block-start: 1px solid var(--color-hairline);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field label {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.required {
+  color: var(--color-text-secondary);
+  font-weight: normal;
+}
+
+.field input,
+.field textarea {
+  inline-size: 100%;
+  min-block-size: var(--target-large);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-control);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+  field-sizing: content;
+  min-block-size: 5lh;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--color-error);
+  border-width: 2px;
+}
+
+.field-help {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xsmall);
+}
+
+.field-error {
+  margin: 0;
+  color: var(--color-error);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.state-icon-done {
+  background: var(--color-action-soft);
+  color: var(--color-action);
+}
+
+.login-brand h1:focus {
+  outline: none;
+}
+
 /* Owner pages */
 
 .topbar {

@@ -1,17 +1,113 @@
-import { describe, expect, test } from "vitest";
+import { writeFileSync } from "node:fs";
+import path from "node:path";
+import { afterAll, describe, expect, test } from "vitest";
+import { useTempDir } from "../../../testing/temp-dir.ts";
 import { buildServer, listRoutes, type RequestLog } from "./server.ts";
+
+const publicOrigin = "https://list.example.com";
+const webRoot = useTempDir();
+writeFileSync(path.join(webRoot.path, "index.html"), '<div id="root">THE-PAGE</div>');
+afterAll(() => webRoot.cleanup());
 
 function server(overrides: Partial<Parameters<typeof buildServer>[0]> = {}) {
   const logs: RequestLog[] = [];
+  const signUps: unknown[] = [];
   const app = buildServer({
     publicList: () => ({ manga: [] }),
+    askToJoin: (input) => {
+      signUps.push(input);
+      return input.email === "bad" ? { kind: "invalid", fields: ["email"] } : { kind: "received" };
+    },
+    publicOrigin,
     health: () => true,
     webRoot: null,
     log: (entry) => logs.push(entry),
     ...overrides,
   });
-  return { app, logs };
+  return { app, logs, signUps };
 }
+
+describe("pages", () => {
+  test.each(["/login", "/sign-up", "/sign-in"])(
+    "anyone can open %s, and search engines are asked not to index it",
+    async (url) => {
+      const res = await server({ webRoot: webRoot.path }).app.inject({ url });
+      expect(res.statusCode).toBe(200);
+      expect(res.headers["content-type"]).toContain("text/html");
+      expect(res.body).toContain("THE-PAGE");
+      expect(res.headers["x-robots-tag"]).toBe("noindex");
+      expect(res.headers["cache-control"]).toBe("no-store");
+    },
+  );
+});
+
+describe("sign-up requests", () => {
+  const send = (headers: Record<string, string | string[]>, payload: string) =>
+    server().app.inject({ method: "POST", url: "/api/sign-up", headers, payload });
+  const fromApp = { origin: publicOrigin, "content-type": "application/json" };
+  const valid = JSON.stringify({ email: "ana@example.com", displayName: "Ana", note: "Hi" });
+
+  test("a request from the app is received and never cached", async () => {
+    const { app, signUps } = server();
+    const res = await app.inject({ method: "POST", url: "/api/sign-up", headers: fromApp, payload: valid });
+    expect(res.statusCode).toBe(202);
+    expect(res.json()).toEqual({ status: "received" });
+    expect(res.headers["cache-control"]).toBe("no-store");
+    expect(signUps).toEqual([{ email: "ana@example.com", displayName: "Ana", note: "Hi" }]);
+  });
+
+  test("an invalid request names its fields", async () => {
+    const res = await send(fromApp, JSON.stringify({ email: "bad", displayName: "Ana" }));
+    expect(res.statusCode).toBe(400);
+    expect(res.json()).toEqual({ errors: ["email"] });
+  });
+
+  test.each([
+    ["a body that is not an object", "[1,2]"],
+    ["a body that is null", "null"],
+  ])("%s is passed on with no values", async (_name, payload) => {
+    const { app, signUps } = server();
+    const res = await app.inject({ method: "POST", url: "/api/sign-up", headers: fromApp, payload });
+    expect(res.statusCode).toBe(202);
+    expect(signUps).toEqual([{ email: undefined, displayName: undefined, note: undefined }]);
+  });
+
+  test.each<[string, Record<string, string | string[]>]>([
+    ["no Origin", { "content-type": "application/json" }],
+    ["another origin", { "content-type": "application/json", origin: "https://other.example.com" }],
+    ["two origins", { "content-type": "application/json", origin: [publicOrigin, publicOrigin] }],
+    ["no JSON", { "content-type": "text/plain", origin: publicOrigin }],
+    ["a form", { "content-type": "application/x-www-form-urlencoded", origin: publicOrigin }],
+  ])("a request with %s is refused before its body is read", async (_name, headers) => {
+    const { app, signUps } = server();
+    const res = await app.inject({ method: "POST", url: "/api/sign-up", headers, payload: "{broken" });
+    expect(res.statusCode).toBe(403);
+    expect(res.json()).toEqual({ error: "The request was refused." });
+    expect(signUps).toEqual([]);
+  });
+
+  test("a body over 4 KB is refused", async () => {
+    const res = await send(
+      fromApp,
+      JSON.stringify({ email: "ana@example.com", displayName: "Ana", note: "a".repeat(4100) }),
+    );
+    expect(res.statusCode).toBe(413);
+  });
+
+  test("broken JSON from the app is not valid", async () => {
+    const res = await send(fromApp, "{broken");
+    expect(res.statusCode).toBe(400);
+    expect(res.json()).toEqual({ error: "The request was not valid." });
+  });
+
+  test("the sign-up route is in its own group", async () => {
+    const { app } = server();
+    await app.ready();
+    const routes = listRoutes(app).filter((r) => r.url.startsWith("/api/sign-up"));
+    expect(routes.length).toBeGreaterThan(0);
+    expect(routes.filter((r) => r.group !== "sign-up")).toEqual([]);
+  });
+});
 
 describe("public list", () => {
   test("returns no manga, is never cached and sends a content security policy", async () => {

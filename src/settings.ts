@@ -6,10 +6,19 @@ const storageSchema = z.object({ DATABASE_PATH: text, BACKUP_DIR: text });
 const serverSchema = storageSchema.extend({
   HOST: text,
   PORT: text.regex(/^\d+$/).transform(Number).pipe(z.number().int().min(1).max(65535)),
+  PUBLIC_ORIGIN: text
+    .refine(
+      (value) => URL.canParse(value) && new URL(value).origin === value && /^https?:$/.test(new URL(value).protocol),
+    )
+    .default("http://localhost:5173"),
 });
 
 export type StorageSettings = { readonly databasePath: string; readonly backupDir: string };
-export type Settings = StorageSettings & { readonly host: string; readonly port: number };
+export type Settings = StorageSettings & {
+  readonly host: string;
+  readonly port: number;
+  readonly publicOrigin: string;
+};
 
 type Env = Readonly<Record<string, string | undefined>>;
 
@@ -29,5 +38,11 @@ export function loadStorageSettings(env: Env): StorageSettings {
 
 export function loadSettings(env: Env): Settings {
   const s = parse(serverSchema, env);
-  return { databasePath: s.DATABASE_PATH, backupDir: s.BACKUP_DIR, host: s.HOST, port: s.PORT };
+  return {
+    databasePath: s.DATABASE_PATH,
+    backupDir: s.BACKUP_DIR,
+    host: s.HOST,
+    port: s.PORT,
+    publicOrigin: s.PUBLIC_ORIGIN,
+  };
 }

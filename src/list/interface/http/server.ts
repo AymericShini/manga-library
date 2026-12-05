@@ -1,9 +1,14 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import fastifyStatic from "@fastify/static";
 import Fastify, { type FastifyInstance, type RouteOptions } from "fastify";
 import { registerOwnerGroup } from "./owner/group.ts";
 import { registerPublicRoutes } from "./public/routes.ts";
 import { inGroup, type RouteGroup } from "./route-groups.ts";
 import type { PublicList } from "../../application/get-public-list.ts";
+import type { AskToJoinResult } from "../../../membership/application/ask-to-join.ts";
+import type { SignUpInput } from "../../../membership/domain/sign-up-request.ts";
+import { registerSignUpRoutes } from "../../../membership/interface/http/sign-up-routes.ts";
 
 export type RequestLog = {
   readonly method: string;
@@ -14,6 +19,8 @@ export type RequestLog = {
 
 export type ServerDeps = {
   readonly publicList: () => PublicList;
+  readonly askToJoin: (input: SignUpInput) => AskToJoinResult;
+  readonly publicOrigin: string;
   readonly health: () => boolean;
   readonly webRoot: string | null;
   readonly log: (entry: RequestLog) => void;
@@ -26,6 +33,7 @@ const contentSecurityPolicy =
 
 export function buildServer(deps: ServerDeps): FastifyInstance {
   const app = Fastify({ logger: false });
+  const page = deps.webRoot === null ? null : readFileSync(path.join(deps.webRoot, "index.html"), "utf8");
   const routes: RouteOptions[] = [];
   routesByApp.set(app, routes);
   app.addHook("onRoute", (route) => {
@@ -62,7 +70,11 @@ export function buildServer(deps: ServerDeps): FastifyInstance {
     if (deps.webRoot !== null) await system.register(fastifyStatic, { root: deps.webRoot });
   });
   app.register((publicGroup, _options, done) => {
-    registerPublicRoutes(publicGroup, deps.publicList);
+    registerPublicRoutes(publicGroup, { publicList: deps.publicList, page });
+    done();
+  });
+  app.register((signUp, _options, done) => {
+    registerSignUpRoutes(signUp, { askToJoin: deps.askToJoin, publicOrigin: deps.publicOrigin });
     done();
   });
   app.register((owner, _options, done) => {

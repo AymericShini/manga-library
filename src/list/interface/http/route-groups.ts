@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 
-export type RouteGroup = "public" | "demo" | "owner" | "system";
+export type RouteGroup = "public" | "demo" | "owner" | "sign-up" | "system";
 
 declare module "fastify" {
   interface FastifyContextConfig {

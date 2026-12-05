@@ -23,6 +23,7 @@ export default defineConfig({
       BACKUP_DIR: path.join(dataDir, "backups"),
       HOST: "127.0.0.1",
       PORT: String(port),
+      PUBLIC_ORIGIN: `http://127.0.0.1:${port}`,
     },
   },
 });

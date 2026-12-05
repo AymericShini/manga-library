@@ -1,4 +1,4 @@
-import { cpSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, expect, test } from "vitest";
@@ -20,6 +20,15 @@ beforeEach(() => {
 });
 afterEach(() => temp.cleanup());
 
+/** Only the first change file, so these tests keep working as later change files are added. */
+function firstChangeOnly(name = "first"): string {
+  const dir = path.join(temp.path, name);
+  mkdirSync(dir);
+  for (const file of readdirSync(realMigrations).filter((f) => f.startsWith("0001-")))
+    cpSync(path.join(realMigrations, file), path.join(dir, file));
+  return dir;
+}
+
 function tableNames(db: ReturnType<typeof createDatabase>): string[] {
   return db
     .prepare("SELECT name FROM sqlite_schema WHERE type = 'table' ORDER BY name")
@@ -29,7 +38,7 @@ function tableNames(db: ReturnType<typeof createDatabase>): string[] {
 
 test("migrating a new database creates the list table and records version 1", async () => {
   const db = createDatabase(file);
-  await migrate(db, { backupDir, now: fixedNow });
+  await migrate(db, { backupDir, migrationsDir: firstChangeOnly(), now: fixedNow });
   expect(schemaVersion(db)).toBe(1);
   expect(tableNames(db)).toContain("list");
   db.close();
@@ -37,7 +46,7 @@ test("migrating a new database creates the list table and records version 1", as
 
 test("a backup of the old state is made and checked before a change", async () => {
   const db = createDatabase(file);
-  await migrate(db, { backupDir, now: fixedNow });
+  await migrate(db, { backupDir, migrationsDir: firstChangeOnly(), now: fixedNow });
   db.close();
   const backups = readdirSync(backupDir);
   expect(backups).toEqual(["before-v0001-20261205T100000Z.sqlite"]);
@@ -48,19 +57,19 @@ test("a backup of the old state is made and checked before a change", async () =
 
 test("no backup is made when there is nothing to change", async () => {
   const db = createDatabase(file);
-  await migrate(db, { backupDir, now: fixedNow });
-  await migrate(db, { backupDir, now: () => new Date("2026-12-06T10:00:00Z") });
+  const migrationsDir = firstChangeOnly();
+  await migrate(db, { backupDir, migrationsDir, now: fixedNow });
+  await migrate(db, { backupDir, migrationsDir, now: () => new Date("2026-12-06T10:00:00Z") });
   db.close();
   expect(readdirSync(backupDir)).toHaveLength(1);
 });
 
 test("a failing change leaves the database unchanged and keeps the backup", async () => {
-  const dir = path.join(temp.path, "migrations");
-  cpSync(realMigrations, dir, { recursive: true });
+  const dir = firstChangeOnly("migrations");
   writeFileSync(path.join(dir, "0002-broken.up.sql"), "CREATE TABLE half (id INTEGER);\nCREATE TABLE broken (;\n");
   writeFileSync(path.join(dir, "0002-broken.down.sql"), "DROP TABLE half;\n");
   const db = createDatabase(file);
-  await migrate(db, { backupDir, migrationsDir: realMigrations, now: fixedNow });
+  await migrate(db, { backupDir, migrationsDir: firstChangeOnly(), now: fixedNow });
   await expect(migrate(db, { backupDir, migrationsDir: dir, now: fixedNow })).rejects.toThrow(/0002-broken/);
   expect(schemaVersion(db)).toBe(1);
   expect(tableNames(db)).not.toContain("half");
@@ -70,16 +79,16 @@ test("a failing change leaves the database unchanged and keeps the backup", asyn
 
 test("undoing the last change runs its undo file and lowers the version", async () => {
   const db = createDatabase(file);
-  await migrate(db, { backupDir, now: fixedNow });
-  await undoLast(db, { backupDir, now: () => new Date("2026-12-05T11:00:00Z") });
+  const migrationsDir = firstChangeOnly();
+  await migrate(db, { backupDir, migrationsDir, now: fixedNow });
+  await undoLast(db, { backupDir, migrationsDir, now: () => new Date("2026-12-05T11:00:00Z") });
   expect(schemaVersion(db)).toBe(0);
   expect(tableNames(db)).not.toContain("list");
   db.close();
 });
 
 test("change files with Windows line endings work the same way", async () => {
-  const dir = path.join(temp.path, "crlf");
-  cpSync(realMigrations, dir, { recursive: true });
+  const dir = firstChangeOnly("crlf");
   for (const name of readdirSync(dir)) {
     const target = path.join(dir, name);
     writeFileSync(target, readFileSync(target, "utf8").replace(/\r?\n/g, "\r\n"));
@@ -91,8 +100,7 @@ test("change files with Windows line endings work the same way", async () => {
 });
 
 test("a change without its undo file fails to undo and names the file", async () => {
-  const dir = path.join(temp.path, "no-undo");
-  cpSync(realMigrations, dir, { recursive: true });
+  const dir = firstChangeOnly("no-undo");
   const db = createDatabase(file);
   await migrate(db, { backupDir, migrationsDir: dir, now: fixedNow });
   const { rmSync } = await import("node:fs");
@@ -114,10 +122,20 @@ test("a database newer than every change file stops startup", async () => {
 });
 
 test("two change files with the same number are refused", async () => {
-  const dir = path.join(temp.path, "duplicate");
-  cpSync(realMigrations, dir, { recursive: true });
+  const dir = firstChangeOnly("duplicate");
   writeFileSync(path.join(dir, "0001-other.up.sql"), "SELECT 1;\n");
   const db = createDatabase(file);
   await expect(migrate(db, { backupDir, migrationsDir: dir, now: fixedNow })).rejects.toThrow(/0001/);
+  db.close();
+});
+
+test("every real change file can be applied and undone in order", async () => {
+  const db = createDatabase(file);
+  await migrate(db, { backupDir, now: fixedNow });
+  const newest = schemaVersion(db);
+  expect(newest).toBeGreaterThan(1);
+  for (let version = newest; version > 0; version -= 1) await undoLast(db, { backupDir, now: fixedNow });
+  expect(schemaVersion(db)).toBe(0);
+  expect(tableNames(db)).toEqual(["schema_version"]);
   db.close();
 });

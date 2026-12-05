@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ArrowRightIcon, LogoMark, ShieldIcon } from "./icons.tsx";
+import { ArrowRightIcon, LogoMark } from "./icons.tsx";
 
 export function LoginPage() {
   return (
@@ -10,21 +10,20 @@ export function LoginPage() {
           <p className="login-lead">Track what you read. Share what you choose.</p>
         </div>
         <div className="login-choice">
-          <p id="sign-in-help">For the owner. Opens the sign-in page to manage the list.</p>
           <a className="button button-action button-block" href="/sign-in" aria-describedby="sign-in-help">
             Sign in
             <ArrowRightIcon />
           </a>
+          <p id="sign-in-help">For members.</p>
         </div>
-        <p className="login-trust">
-          <ShieldIcon />
-          Protected by Cloudflare Access
-        </p>
+        <p className="divider">or</p>
+        <div className="login-choice">
+          <a className="button button-block" href="/sign-up" aria-describedby="join-help">
+            Ask to join
+          </a>
+          <p id="join-help">New here? An admin reviews every request.</p>
+        </div>
       </div>
-      <a className="quiet-link" href="/">
-        <ArrowLeftIcon />
-        Back to the public page
-      </a>
     </main>
   );
 }
