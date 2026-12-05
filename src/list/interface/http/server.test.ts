@@ -24,7 +24,11 @@ describe("public list", () => {
   });
 
   test("a failure gives a general error with no internal details", async () => {
-    const { app } = server({ publicList: () => { throw new Error("SQLITE_BUSY at /secret/path"); } });
+    const { app } = server({
+      publicList: () => {
+        throw new Error("SQLITE_BUSY at /secret/path");
+      },
+    });
     const res = await app.inject({ url: "/api/public/list" });
     expect(res.statusCode).toBe(500);
     expect(res.body).not.toContain("secret");
@@ -53,13 +57,21 @@ test("any other address is not found", async () => {
 });
 
 describe("owner addresses", () => {
-  test.each(["/manage", "/manage/anything", "/api/manage/anything"])("%s is refused before any handler runs", async (url) => {
-    const res = await server().app.inject({ url });
-    expect(res.statusCode).toBe(403);
-  });
+  test.each(["/manage", "/manage/anything", "/api/manage/anything"])(
+    "%s is refused before any handler runs",
+    async (url) => {
+      const res = await server().app.inject({ url });
+      expect(res.statusCode).toBe(403);
+    },
+  );
 
   test("a change request is refused before its body is read", async () => {
-    const res = await server().app.inject({ method: "POST", url: "/api/manage/anything", headers: { "content-type": "application/json" }, payload: "{broken" });
+    const res = await server().app.inject({
+      method: "POST",
+      url: "/api/manage/anything",
+      headers: { "content-type": "application/json" },
+      payload: "{broken",
+    });
     expect(res.statusCode).toBe(403);
   });
 
@@ -75,7 +87,10 @@ describe("owner addresses", () => {
 
 test("the request log holds only method, route, status and time", async () => {
   const { app, logs } = server();
-  await app.inject({ url: "/api/public/list?name=secret", headers: { "cf-access-jwt-assertion": "token-value", cookie: "a=b" } });
+  await app.inject({
+    url: "/api/public/list?name=secret",
+    headers: { "cf-access-jwt-assertion": "token-value", cookie: "a=b" },
+  });
   expect(logs).toHaveLength(1);
   const entry = logs[0];
   expect(Object.keys(entry ?? {}).sort()).toEqual(["method", "milliseconds", "route", "status"]);

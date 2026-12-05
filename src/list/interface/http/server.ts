@@ -5,7 +5,12 @@ import { registerPublicRoutes } from "./public/routes.ts";
 import { inGroup, type RouteGroup } from "./route-groups.ts";
 import type { PublicList } from "../../application/get-public-list.ts";
 
-export type RequestLog = { readonly method: string; readonly route: string; readonly status: number; readonly milliseconds: number };
+export type RequestLog = {
+  readonly method: string;
+  readonly route: string;
+  readonly status: number;
+  readonly milliseconds: number;
+};
 
 export type ServerDeps = {
   readonly publicList: () => PublicList;
@@ -16,7 +21,8 @@ export type ServerDeps = {
 
 const routesByApp = new WeakMap<FastifyInstance, RouteOptions[]>();
 
-const contentSecurityPolicy = "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'";
+const contentSecurityPolicy =
+  "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'";
 
 export function buildServer(deps: ServerDeps): FastifyInstance {
   const app = Fastify({ logger: false });
@@ -55,13 +61,21 @@ export function buildServer(deps: ServerDeps): FastifyInstance {
     );
     if (deps.webRoot !== null) await system.register(fastifyStatic, { root: deps.webRoot });
   });
-  app.register(async (publicGroup) => registerPublicRoutes(publicGroup, deps.publicList));
-  app.register(async (owner) => registerOwnerGroup(owner));
+  app.register((publicGroup, _options, done) => {
+    registerPublicRoutes(publicGroup, deps.publicList);
+    done();
+  });
+  app.register((owner, _options, done) => {
+    registerOwnerGroup(owner);
+    done();
+  });
 
   return app;
 }
 
-export function listRoutes(app: FastifyInstance): readonly { method: string; url: string; group: RouteGroup | "none" }[] {
+export function listRoutes(
+  app: FastifyInstance,
+): readonly { method: string; url: string; group: RouteGroup | "none" }[] {
   return (routesByApp.get(app) ?? []).flatMap((route) =>
     [route.method].flat().map((method) => ({ method, url: route.url, group: route.config?.group ?? "none" })),
   );

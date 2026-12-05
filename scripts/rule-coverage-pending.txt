@@ -1,0 +1,26 @@
+# Rule ids that later slices build. Each slice removes its ids when it adds their tests (docs/roadmap.md).
+R-LIST-001
+R-LIST-002
+R-LIST-003
+R-LIST-004
+R-LIST-005
+R-LIST-006
+R-LIST-007
+R-LIST-008
+R-LIST-009
+R-LIST-011
+R-LIST-012
+R-LIST-013
+R-LIST-015
+R-LIST-016
+R-LIST-017
+R-LIST-018
+R-LIST-019
+R-LIST-020
+R-LIST-021
+R-LIST-022
+R-LIST-023
+R-LIST-024
+R-LIST-025
+R-LIST-026
+R-LIST-027

@@ -4,7 +4,12 @@ import { loadSettings, loadStorageSettings } from "./settings.ts";
 const complete = { DATABASE_PATH: "data/list.sqlite", BACKUP_DIR: "data/backups", HOST: "127.0.0.1", PORT: "3000" };
 
 test("all four settings are read", () => {
-  expect(loadSettings(complete)).toEqual({ databasePath: "data/list.sqlite", backupDir: "data/backups", host: "127.0.0.1", port: 3000 });
+  expect(loadSettings(complete)).toEqual({
+    databasePath: "data/list.sqlite",
+    backupDir: "data/backups",
+    host: "127.0.0.1",
+    port: 3000,
+  });
 });
 
 test("a missing database path stops startup and names the setting", () => {
@@ -21,7 +26,10 @@ test("a port that is not a number stops startup", () => {
 });
 
 test("database commands need only the storage settings", () => {
-  expect(loadStorageSettings({ DATABASE_PATH: "a.sqlite", BACKUP_DIR: "b" })).toEqual({ databasePath: "a.sqlite", backupDir: "b" });
+  expect(loadStorageSettings({ DATABASE_PATH: "a.sqlite", BACKUP_DIR: "b" })).toEqual({
+    databasePath: "a.sqlite",
+    backupDir: "b",
+  });
 });
 
 test("an empty port stops startup instead of picking a random one", () => {

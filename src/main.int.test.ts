@@ -11,7 +11,12 @@ temp.cleanup();
 let env: Record<string, string> = {};
 beforeEach(() => {
   temp = useTempDir();
-  env = { DATABASE_PATH: path.join(temp.path, "list.sqlite"), BACKUP_DIR: path.join(temp.path, "backups"), HOST: "127.0.0.1", PORT: "3999" };
+  env = {
+    DATABASE_PATH: path.join(temp.path, "list.sqlite"),
+    BACKUP_DIR: path.join(temp.path, "backups"),
+    HOST: "127.0.0.1",
+    PORT: "3999",
+  };
 });
 afterEach(() => temp.cleanup());
 

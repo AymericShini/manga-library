@@ -4,5 +4,5 @@ import { inGroup } from "../route-groups.ts";
 
 export function registerPublicRoutes(instance: FastifyInstance, publicList: () => PublicList): void {
   inGroup(instance, "public");
-  instance.get("/api/public/list", async () => publicList());
+  instance.get("/api/public/list", () => publicList());
 }

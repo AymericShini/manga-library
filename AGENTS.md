@@ -6,13 +6,15 @@ Manga Library is a web app that tracks what its owner reads and lets them share 
 
 Node.js 26.13.1 only. In PowerShell, put it first in each new terminal: `$env:Path = "$env:APPDATA\nvm\v26.13.1;$env:Path"`.
 
-- Install: `npm ci`, then once `npx playwright install chromium`
+- Install: `npm ci`, then once `npx playwright install chromium` and `git config core.hooksPath .githooks` (the person runs the last one; agents are blocked from changing hooks)
 - Create the database once: `npm run db:init` (settings in `.env`, see `.env.example`). The app never creates one by itself.
 - Run: `npm run dev:server` and `npm run dev:web` in two terminals, then open http://localhost:5173
 - Test all: `npm test && npm run test:e2e`
 - Test one: `npx vitest run <file>`
-- Types / lint / format: `npm run typecheck` (lint and format are added with the checks)
-- Check everything (same as CI): `<command>`
+- Types / lint / format: `npm run lint` (fix formatting with `npm run format`)
+- Layer rules: `npm run arch`. Rule coverage: `npm run rules`; a slice that adds a rule's tests removes its id from `scripts/rule-coverage-pending.txt`.
+- Check everything (same as CI): `npm run check`
+- Fast check (pre-commit hook and the agent's stop hook): `npm run check:fast`
 - Coverage floor: 80% of lines in `src/list`, except `interface/web`
 
 ## Map
