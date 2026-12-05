@@ -13,9 +13,9 @@ playwright-report
 data
 docs
 e2e
-*.sqlite
-*.sqlite-*
-.env
-.env.*
-*.pem
-*.key
+**/*.sqlite
+**/*.sqlite-*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key

@@ -2,6 +2,7 @@
 # Checks the production image with made-up settings: it runs without root,
 # keeps its data when the container is replaced, and refuses owner requests.
 # Usage: sh scripts/container-check.sh <image>
+# Keep "settings" in step with the required settings in src/settings.ts.
 set -eu
 
 image="$1"
@@ -40,13 +41,14 @@ docker run --rm -v "$volume:/data" $settings "$image" node dist/cli/db.js init
 docker run -d --name manga-check-a -p 3000:3000 -v "$volume:/data" $settings "$image" >/dev/null
 wait_for_health
 echo "ok: the first container is healthy"
+docker exec manga-check-a node -e 'const { DatabaseSync } = require("node:sqlite"); const db = new DatabaseSync("/data/list.sqlite"); db.exec("CREATE TABLE container_check (marker TEXT)"); db.prepare("INSERT INTO container_check VALUES (?)").run("kept");'
 
 docker rm -f manga-check-a >/dev/null
 # shellcheck disable=SC2086
 docker run -d --name manga-check-b -p 3000:3000 -v "$volume:/data" $settings "$image" >/dev/null
 wait_for_health
-version=$(docker exec manga-check-b node -e 'const { DatabaseSync } = require("node:sqlite"); const db = new DatabaseSync("/data/list.sqlite", { readOnly: true }); console.log(db.prepare("SELECT version FROM schema_version").get().version);')
-[ "$version" = "1" ] || fail "the data was not kept when the container was replaced (version $version)"
+marker=$(docker exec manga-check-b node -e 'const { DatabaseSync } = require("node:sqlite"); const db = new DatabaseSync("/data/list.sqlite", { readOnly: true }); console.log(db.prepare("SELECT marker FROM container_check").get()?.marker ?? "missing");' 2>/dev/null || echo missing)
+[ "$marker" = "kept" ] || fail "the data was not kept when the container was replaced"
 echo "ok: a replaced container keeps the database"
 
 owner=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/api/manage/anything)
@@ -55,4 +57,8 @@ echo "ok: owner requests are refused"
 
 public=$(curl -fsS http://127.0.0.1:3000/api/public/list)
 [ "$public" = '{"manga":[]}' ] || fail "unexpected public list: $public"
-echo "ok: the public list is empty"
+curl -fsS -D - -o /dev/null http://127.0.0.1:3000/api/public/list | grep -qi '^cache-control: no-store' || fail "the public list may be cached"
+echo "ok: the public list is empty and never cached"
+
+curl -fsS http://127.0.0.1:3000/ | grep -q '<div id="root">' || fail "the image does not serve the pages"
+echo "ok: the pages are served"
