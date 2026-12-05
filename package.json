@@ -13,7 +13,7 @@
     "db:migrate": "node --env-file-if-exists=.env src/cli/db.ts migrate",
     "db:undo": "node --env-file-if-exists=.env src/cli/db.ts undo",
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
-    "start": "node dist/main.js",
+    "start": "node --env-file-if-exists=.env dist/main.js",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "typecheck": "tsc -p tsconfig.json"

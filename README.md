@@ -43,7 +43,7 @@ npm run dev:web
 
 Then open http://localhost:5173.
 
-To run the built app instead: `npm run build`, then `npm start`, and open http://127.0.0.1:3000.
+To run the built app instead: `npm run build`, then `npm start`, and open http://127.0.0.1:3000. Every command reads `.env` when it exists. Without one, set the four settings as environment variables.
 
 ## Test
 
