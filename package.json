@@ -7,12 +7,16 @@
     "node": "26.13.1"
   },
   "scripts": {
-    "dev:server": "node --watch src/main.ts",
+    "dev:server": "node --env-file-if-exists=.env --watch src/main.ts",
     "dev:web": "vite",
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "db:init": "node --env-file-if-exists=.env src/cli/db.ts init",
+    "db:migrate": "node --env-file-if-exists=.env src/cli/db.ts migrate",
+    "db:undo": "node --env-file-if-exists=.env src/cli/db.ts undo",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
     "start": "node dist/main.js",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@fastify/static": "10.1.10",
@@ -33,6 +37,7 @@
     "@vitest/coverage-v8": "5.1.0",
     "dependency-cruiser": "18.7.2",
     "eslint": "10.16.0",
+    "playwright-core": "1.65.0",
     "prettier": "3.9.10",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",

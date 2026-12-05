@@ -20,3 +20,4 @@ backups/
 *.sqlite3
 *.log
 *.tsbuildinfo
+.e2e/

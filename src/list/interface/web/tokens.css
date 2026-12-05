@@ -1,4 +1,4 @@
-/* Design tokens for Manga Library. Values live only here; docs/ui/DESIGN.md and docs/decisions/0002-ui.md describe them. */
+/* Design tokens for Manga Library. Values live only here; docs/ui/DESIGN.md and docs/decisions/0002-ui.md describe them, and docs/ui/mockups.html loads this file. */
 :root {
   color-scheme: light dark;
 
