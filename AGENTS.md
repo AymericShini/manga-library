@@ -15,6 +15,8 @@ Node.js 26.13.1 only. In PowerShell, put it first in each new terminal: `$env:Pa
 - Layer rules: `npm run arch`. Rule coverage: `npm run rules`; a slice that adds a rule's tests removes its id from `scripts/rule-coverage-pending.txt`.
 - Check everything (same as CI): `npm run check`
 - Fast check (pre-commit hook and the agent's stop hook): `npm run check:fast`
+- Mutation tests on the domain: `npm run mutation` (CI runs them on every pull request and every night; the score must stay at least 80%)
+- CI: `.github/workflows/ci.yml` runs `npm run check` on x64 and arm64, commit lint, mutation tests, and the production container check (`scripts/container-check.sh`).
 - Coverage floor: 80% of lines in `src/list`, except `interface/web`
 
 ## Map
