@@ -1,3 +1,4 @@
+import { rmSync } from "node:fs";
 import { loadStorageSettings } from "../settings.ts";
 import { createDatabase, openDatabase } from "../list/infrastructure/database.ts";
 import { migrate, schemaVersion, undoLast } from "../list/infrastructure/migrate.ts";
@@ -12,8 +13,12 @@ export async function runDatabaseCommand(command: string, env: Env): Promise<str
     try {
       await migrate(db, options);
       return `Created a new database at version ${schemaVersion(db)}.`;
-    } finally {
+    } catch (error) {
       db.close();
+      rmSync(settings.databasePath, { force: true });
+      throw error;
+    } finally {
+      if (db.isOpen) db.close();
     }
   }
   if (command === "migrate" || command === "undo") {

@@ -4,8 +4,7 @@ Manga Library is a web app that tracks what its owner reads and lets them share 
 
 ## Commands
 
-Node.js 26.13.1 only. In PowerShell, put it first in each new terminal: `$env:Path = "$env:APPDATA
-vm26.13.1;$env:Path"`.
+Node.js 26.13.1 only. In PowerShell, put it first in each new terminal: `$env:Path = "$env:APPDATA\nvm\v26.13.1;$env:Path"`.
 
 - Install: `npm ci`, then once `npx playwright install chromium`
 - Create the database once: `npm run db:init` (settings in `.env`, see `.env.example`). The app never creates one by itself.

@@ -89,3 +89,33 @@ test("change files with Windows line endings work the same way", async () => {
   expect(schemaVersion(db)).toBe(1);
   db.close();
 });
+
+test("a change without its undo file fails to undo and names the file", async () => {
+  const dir = path.join(temp.path, "no-undo");
+  cpSync(realMigrations, dir, { recursive: true });
+  const db = createDatabase(file);
+  await migrate(db, { backupDir, migrationsDir: dir, now: fixedNow });
+  const { rmSync } = await import("node:fs");
+  rmSync(path.join(dir, "0001-create-list.down.sql"));
+  await migrate(db, { backupDir, migrationsDir: dir, now: fixedNow });
+  await expect(undoLast(db, { backupDir, migrationsDir: dir, now: fixedNow })).rejects.toThrow(/0001-create-list\.down\.sql/);
+  expect(schemaVersion(db)).toBe(1);
+  db.close();
+});
+
+test("a database newer than every change file stops startup", async () => {
+  const db = createDatabase(file);
+  await migrate(db, { backupDir, now: fixedNow });
+  db.prepare("UPDATE schema_version SET version = ?").run(99);
+  await expect(migrate(db, { backupDir, now: fixedNow })).rejects.toThrow(/newer than this app/);
+  db.close();
+});
+
+test("two change files with the same number are refused", async () => {
+  const dir = path.join(temp.path, "duplicate");
+  cpSync(realMigrations, dir, { recursive: true });
+  writeFileSync(path.join(dir, "0001-other.up.sql"), "SELECT 1;\n");
+  const db = createDatabase(file);
+  await expect(migrate(db, { backupDir, migrationsDir: dir, now: fixedNow })).rejects.toThrow(/0001/);
+  db.close();
+});

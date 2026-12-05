@@ -5,7 +5,7 @@ const text = z.string().trim().min(1);
 const storageSchema = z.object({ DATABASE_PATH: text, BACKUP_DIR: text });
 const serverSchema = storageSchema.extend({
   HOST: text,
-  PORT: z.coerce.number().int().min(0).max(65535),
+  PORT: text.regex(/^\d+$/).transform(Number).pipe(z.number().int().min(1).max(65535)),
 });
 
 export type StorageSettings = { readonly databasePath: string; readonly backupDir: string };

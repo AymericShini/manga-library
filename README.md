@@ -52,4 +52,4 @@ npm test
 npm run test:e2e
 ```
 
-The browser tests build the app and run it on a new temporary database.
+The browser tests build the app and run it on a new temporary database in `.e2e/`. That folder is ignored by Git, and you can delete it at any time.

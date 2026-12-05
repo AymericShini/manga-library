@@ -31,3 +31,11 @@ test("migrate refuses a missing database and creates none", async () => {
   await expect(runDatabaseCommand("migrate", env)).rejects.toThrow(/db:init/);
   expect(existsSync(env.DATABASE_PATH ?? "")).toBe(false);
 });
+
+test("a failed init leaves no half-made database behind", async () => {
+  const { writeFileSync } = await import("node:fs");
+  const blocked = path.join(temp.path, "not-a-folder");
+  writeFileSync(blocked, "");
+  await expect(runDatabaseCommand("init", { ...env, BACKUP_DIR: blocked })).rejects.toThrow();
+  expect(existsSync(env.DATABASE_PATH ?? "")).toBe(false);
+});

@@ -23,3 +23,7 @@ test("a port that is not a number stops startup", () => {
 test("database commands need only the storage settings", () => {
   expect(loadStorageSettings({ DATABASE_PATH: "a.sqlite", BACKUP_DIR: "b" })).toEqual({ databasePath: "a.sqlite", backupDir: "b" });
 });
+
+test("an empty port stops startup instead of picking a random one", () => {
+  expect(() => loadSettings({ ...complete, PORT: "" })).toThrow(/PORT/);
+});

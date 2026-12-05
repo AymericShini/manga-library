@@ -12,20 +12,21 @@ type Env = Readonly<Record<string, string | undefined>>;
 export async function createApp(env: Env) {
   const settings = loadSettings(env);
   const db = openDatabase(settings.databasePath, { readOnly: false });
+  let app;
   try {
     await migrate(db, { backupDir: settings.backupDir });
+    const reader = new SqliteMangaListReader(db);
+    const webRoot = fileURLToPath(new URL("./web/", import.meta.url));
+    app = buildServer({
+      publicList: () => getPublicList(reader),
+      health: () => databaseIsHealthy(db),
+      webRoot: existsSync(webRoot) ? webRoot : null,
+      log: (entry) => console.log(JSON.stringify(entry)),
+    });
   } catch (error) {
     db.close();
     throw error;
   }
-  const reader = new SqliteMangaListReader(db);
-  const webRoot = fileURLToPath(new URL("./web/", import.meta.url));
-  const app = buildServer({
-    publicList: () => getPublicList(reader),
-    health: () => databaseIsHealthy(db),
-    webRoot: existsSync(webRoot) ? webRoot : null,
-    log: (entry) => console.log(JSON.stringify(entry)),
-  });
   return {
     app,
     settings,
@@ -39,8 +40,13 @@ export async function createApp(env: Env) {
 if (import.meta.main) {
   try {
     const { app, settings, close } = await createApp(process.env);
-    for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => void close());
-    await app.listen({ host: settings.host, port: settings.port });
+    for (const signal of ["SIGINT", "SIGTERM"] as const) {
+      process.once(signal, () => close().catch((error: unknown) => console.error(error instanceof Error ? error.message : error)));
+    }
+    await app.listen({ host: settings.host, port: settings.port }).catch(async (error: unknown) => {
+      await close();
+      throw error;
+    });
     console.log(`Listening on http://${settings.host}:${settings.port}`);
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
