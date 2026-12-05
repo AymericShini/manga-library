@@ -24,7 +24,7 @@
     "rules": "node scripts/rule-coverage.mjs",
     "coverage": "vitest run --coverage",
     "check:fast": "npm run lint && npm test",
-    "check": "npm run lint && npm run arch && npm run rules && npm run coverage && npm run test:e2e"
+    "check": "npm run lint && npm run arch && npm run rules && npm run coverage && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "@fastify/static": "10.1.10",

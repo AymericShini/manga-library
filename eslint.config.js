@@ -26,14 +26,18 @@ export default tseslint.config(
       "no-restricted-syntax": [
         "error",
         {
-          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML'], Property[key.name='dangerouslySetInnerHTML']",
+          message: "Show names and links as text. Never insert HTML.",
+        },
+        {
+          selector: "AssignmentExpression > MemberExpression[property.name=/^(innerHTML|outerHTML)$/]",
           message: "Show names and links as text. Never insert HTML.",
         },
       ],
     },
   },
   {
-    files: ["src/list/domain/**/*.ts"],
+    files: ["src/list/domain/**/*.{ts,tsx,mts}"],
     rules: {
       "no-restricted-syntax": [
         "error",
@@ -44,6 +48,14 @@ export default tseslint.config(
         {
           selector: "NewExpression[callee.name='Date'][arguments.length=0]",
           message: "The domain gets the date passed in.",
+        },
+        {
+          selector: "MemberExpression[object.name='crypto'][property.name=/^(randomUUID|getRandomValues)$/]",
+          message: "The domain gets ids passed in.",
+        },
+        {
+          selector: "MemberExpression[object.name='performance'][property.name='now']",
+          message: "The domain gets the time passed in.",
         },
         {
           selector: "MemberExpression[object.name='Math'][property.name='random']",

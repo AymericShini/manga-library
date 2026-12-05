@@ -24,8 +24,9 @@ const testText = ["src", "e2e"]
   .flatMap(testFiles)
   .map((file) => readFileSync(file, "utf8"))
   .join("\n");
+// Only tests that run count: test(...), it(...) and their .each forms. .skip and .todo do not.
 const testedIds = new Set(
-  [...testText.matchAll(/(?:test|it)(?:\.each\([^)]*\))?\(\s*["'`](R-[A-Z]+-\d{3}):/g)].map((m) => m[1]),
+  [...testText.matchAll(/\b(?:test|it)(?:\.each\(.*?\))?\(\s*["'`](R-[A-Z]+-\d{3}):/g)].map((m) => m[1]),
 );
 
 const missing = ruleIds.filter((id) => !testedIds.has(id) && !pending.has(id));
