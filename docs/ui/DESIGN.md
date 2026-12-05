@@ -8,7 +8,7 @@ This is Manga Library's own design. It takes its general direction from an MIT-l
 
 A calm, dense tool for checking a list every week. The table is the main content, and the rest of the page stays quiet around it.
 
-- **Surfaces carry the structure.** The page, panels and controls sit on a small ladder of surfaces, separated by thin lines, not shadows.
+- **Surfaces carry the structure.** The page, panels and controls sit on a small ladder of surfaces, separated by thin lines. Cards that stand alone, such as the login card and state cards, also get a soft shadow.
 - **One accent.** A lavender-blue accent marks the main action, links, focus and switches that are on. Nothing else is colored, except errors and warnings.
 - **Words carry meaning.** Every status, value and visibility is written in words. Color and switch position only add to them.
 - **Dense, but easy to tap.** Text in the table is slightly smaller than body text, rows are compact, and every control still has a large enough target.
@@ -32,7 +32,7 @@ The app follows the system's light or dark setting. Dark is the reference: light
 
 - Use the accent only for the main action in a view, links, focus and switches that are on.
 - Never use the accent as a panel or section background.
-- Do not add other colors, gradients or decorative shadows.
+- Do not add other colors. The only gradient is a faint accent glow behind the login card. Shadows are only the card shadow, the dialog shadow and a hairline shadow under the main action.
 
 ## Text
 
@@ -46,7 +46,7 @@ The app follows the system's light or dark setting. Dark is the reference: light
 - Spacing follows a 4-pixel step.
 - Buttons, fields and switches have 8-pixel corners, or fully round for switches. Panels and cards have 12-pixel corners.
 - Buttons have about 8 by 14 pixels of padding. Targets are at least 40 CSS pixels high, and 44 on touch screens. Inside table rows and headers, compact buttons, switches and sort buttons are smaller, but never less than 24 by 24.
-- Panels have a hairline border. There are no shadows, except a soft one under dialogs to separate them from the page.
+- Panels have a hairline border. Standalone cards (login, state cards) have 16-pixel corners and the card shadow; dialogs have a soft shadow.
 
 ## Components
 
@@ -56,6 +56,12 @@ The app follows the system's light or dark setting. Dark is the reference: light
 - **Notices:** a thin border and a tinted surface, an icon and a first word (`Error:`, `Warning:`). Information notices, such as an update from another device, use the panel surface.
 - **Dialogs:** panel surface, 12-pixel corners and a dimmed page behind them.
 - **Cards:** on narrow screens, each manga is a panel with its name as a heading, labeled values, the switches, and the row buttons.
+
+- **Top bar:** on owner pages, a sticky bar with the logo mark and the site name, on a slightly see-through background with a hairline below.
+- **Badge:** a small round label with an icon and a word, such as `Private`, next to a page title.
+- **State cards:** loading problems and expired sign-ins show a centered card with an icon, the message, an optional hint, and its buttons.
+- **Loading:** a pulsing placeholder bar next to the loading text. It does not pulse when the system asks for reduced motion.
+- **Icons:** simple line icons drawn inline in `icons.tsx`, hidden from screen readers, always next to a word. No icon package.
 
 ## Do and don't
 

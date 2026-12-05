@@ -6,7 +6,7 @@ export default defineConfig({
     environment: "node",
     coverage: {
       provider: "v8",
-      include: ["src/list/**/*.ts"],
+      include: ["src/list/**/*.ts", "src/membership/**/*.ts"],
       exclude: ["src/list/interface/web/**", "src/**/*.test.ts", "src/**/*.test.tsx"],
       thresholds: { lines: 80 },
       reporter: ["text-summary"],

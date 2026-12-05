@@ -33,4 +33,5 @@ Three bounded contexts in one app and one SQLite database, from `docs/decisions/
 
 - Forum stores its own copy of the shared fields when a member shares or updates a reading, so it never reads a list to show a card.
 - The demo uses only List, with its own read-only database. It has no Membership or Forum.
-- Membership is supporting work, kept as plain code where `docs/standards/ddd.md` allows. Its rules R-MEM-001 to R-MEM-007 still have tests.
+- Membership is supporting work, kept as plain code where `docs/standards/ddd.md` allows. Its rules still have tests.
+- Until roadmap slice 2, Membership holds only sign-up requests with a typed email (`docs/decisions/0006-sign-up-before-sign-in.md`), and the sign-up route registers its group with the shared server wiring in `src/list/interface/http/route-groups.ts`.

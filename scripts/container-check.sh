@@ -1,13 +1,14 @@
 #!/bin/sh
 # Checks the production image with made-up settings: it runs without root,
-# keeps its data when the container is replaced, and refuses owner requests.
+# keeps its data when the container is replaced, refuses owner requests and
+# takes sign-up requests only from its own origin.
 # Usage: sh scripts/container-check.sh <image>
 # Keep "settings" in step with the required settings in src/settings.ts.
 set -eu
 
 image="$1"
 volume="manga-check-$$"
-settings="-e DATABASE_PATH=/data/list.sqlite -e BACKUP_DIR=/data/backups -e HOST=0.0.0.0 -e PORT=3000"
+settings="-e DATABASE_PATH=/data/list.sqlite -e BACKUP_DIR=/data/backups -e HOST=0.0.0.0 -e PORT=3000 -e PUBLIC_ORIGIN=http://127.0.0.1:3000"
 
 cleanup() {
   docker rm -f manga-check-a manga-check-b >/dev/null 2>&1 || true
@@ -60,5 +61,13 @@ public=$(curl -fsS http://127.0.0.1:3000/api/public/list)
 curl -fsS -D - -o /dev/null http://127.0.0.1:3000/api/public/list | grep -qi '^cache-control: no-store' || fail "the public list may be cached"
 echo "ok: the public list is empty and never cached"
 
+sign_up() {
+  curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:3000/api/sign-up     -H "Origin: $1" -H 'Content-Type: application/json'     --data '{"email":"check@example.com","displayName":"Check"}'
+}
+[ "$(sign_up http://127.0.0.1:3000)" = "202" ] || fail "a sign-up request from the app's own origin was not received"
+[ "$(sign_up https://elsewhere.example)" = "403" ] || fail "a sign-up request from another origin was not refused"
+echo "ok: sign-up requests are taken only from the app's own origin"
+
 curl -fsS http://127.0.0.1:3000/ | grep -q '<div id="root">' || fail "the image does not serve the pages"
+curl -fsS http://127.0.0.1:3000/sign-up | grep -q '<div id="root">' || fail "the image does not serve the sign-up page"
 echo "ok: the pages are served"

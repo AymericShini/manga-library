@@ -1,34 +1,36 @@
 # Login page
 
-Address: `/login`. Anyone. Slices 1 and 21.
+Address: `/login`. Anyone. Slice 1; **Try the demo** comes in slice 25.
 
 ## Desktop and phone
 
 ```text
 +-----------------------------------+
-| Manga Library                     |
+|            [logo]                 |
+|         Manga Library             |
+| Track what you read. Share what   |
+| you choose.                       |
 |                                   |
-| [Sign in]                         |
-| For the owner. Opens the sign-in  |
-| page to manage the list.          |
+| [Sign in ->]                      |
+| For members.                      |
 |                                   |
-| [Try the demo]                    |
-| Look around a made-up list. You   |
-| cannot change anything.           |
+| ------------ or ------------      |
 |                                   |
-| Back to the public page           |
+| [Ask to join]                     |
+| New here? An admin reviews every  |
+| request.                          |
 +-----------------------------------+
 ```
 
-On a computer, the same content is centered in a panel about 30rem wide.
+The content is centered in a card about 26rem wide, with a faint accent glow behind it. **Sign in** is the one filled button. **Ask to join** is an outlined button. Both fill the card's width.
 
 ## Content
 
-- **Sign in** opens `/manage`. Cloudflare Access asks the owner to sign in first.
-- **Try the demo** opens `/demo`. It is added in slice 21. Before then, the page has only **Sign in**.
-- **Back to the public page** links to `/`.
+- **Sign in** opens `/sign-in`. Until sign-in is built, that page says `Sign-in opens soon.` and links to `/sign-up` and back to `/login`.
+- **Ask to join** opens `/sign-up` (`sign-up-typed-email.md` in slice 1, `sign-up.md` from slice 2).
+- **Try the demo** opens `/demo`. It is added in slice 25, below **Ask to join**.
 - The page contains no list data, and asks search engines not to index it.
 
 ## Keyboard
 
-- **Sign in** is the first item reached with Tab, then **Try the demo**, then the link back.
+- **Sign in** is the first item reached with Tab, then **Ask to join**.

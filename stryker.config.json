@@ -2,7 +2,12 @@
   "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
   "testRunner": "vitest",
   "plugins": ["@stryker-mutator/vitest-runner"],
-  "mutate": ["src/list/domain/**/*.ts", "!src/list/domain/**/*.test.ts"],
+  "mutate": [
+    "src/list/domain/**/*.ts",
+    "src/membership/domain/**/*.ts",
+    "!src/list/domain/**/*.test.ts",
+    "!src/membership/domain/**/*.test.ts"
+  ],
   "reporters": ["clear-text", "progress"],
   "thresholds": { "high": 90, "low": 80, "break": 80 },
   "incremental": false

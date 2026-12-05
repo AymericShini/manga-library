@@ -33,3 +33,24 @@ test("a started app serves the empty private list from the real database", async
   expect((await app.inject({ url: "/health" })).statusCode).toBe(200);
   await close();
 });
+
+test("a started app saves a sign-up request in the real database, once per email", async () => {
+  await runDatabaseCommand("init", env);
+  const { app, close } = await createApp({ ...env, PUBLIC_ORIGIN: "https://list.example.com" });
+  const send = (email: string) =>
+    app.inject({
+      method: "POST",
+      url: "/api/sign-up",
+      headers: { origin: "https://list.example.com", "content-type": "application/json" },
+      payload: JSON.stringify({ email, displayName: "Ana" }),
+    });
+  expect((await send("ana@example.com")).statusCode).toBe(202);
+  expect((await send("ANA@example.com")).statusCode).toBe(202);
+  await close();
+  const { DatabaseSync } = await import("node:sqlite");
+  const db = new DatabaseSync(env.DATABASE_PATH ?? "", { readOnly: true });
+  expect(db.prepare("SELECT email, display_name, note, status FROM sign_up_request").all()).toEqual([
+    { email: "ana@example.com", display_name: "Ana", note: null, status: "Pending" },
+  ]);
+  db.close();
+});

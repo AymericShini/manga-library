@@ -9,6 +9,7 @@ The text files in this folder are the source of truth for every screen. [DESIGN.
 | Importing a list | [import.md](import.md) | 23, 24, 26 |
 | Login page | [login.md](login.md) | 1, 2, 25 |
 | Read-only demo | [demo.md](demo.md) | 25 |
+| Asking to join, typed email | [sign-up-typed-email.md](sign-up-typed-email.md) | 1 |
 | Asking to join | [sign-up.md](sign-up.md) | 2 |
 | After asking: sent, refused, approved | [sign-up-confirmation.md](sign-up-confirmation.md) | 2 |
 | Admin: requests and members | [admin-requests.md](admin-requests.md) | 3, 20 |

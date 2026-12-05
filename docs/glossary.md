@@ -36,6 +36,8 @@ The only vocabulary used in code, tests, issues and UI. No synonyms.
 | Member id | Membership | A random id that names a member in every context. It is never reused. |
 | Display name | Membership | The name other members see. 1 to 40 characters, unique among members and pending requests, ignoring letter case. Never an email. |
 | Request to join | Membership | What a person sends from `/sign-up`: their checked email, display name and an optional note. `MembershipRequest` in code. |
+| Sign-up request | Membership | The first form of a request to join (ADR 0006): the email is typed by the person and not checked. `SignUpRequest` in code. Replaced by the request to join in roadmap slice 2. |
+| Note for the admin | Membership | The optional text a person adds to a request to join. `RequestNote` in code. |
 | Pending | Membership | A request to join that the admin has not decided yet. |
 | Refused | Membership | A request to join that the admin did not approve. Only its email is kept, until the admin forgets it. |
 | Approve | Membership | To make a pending request's person a member. |

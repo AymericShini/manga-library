@@ -65,7 +65,7 @@ If the app is wrong for a day, members could lose track of their reading, or per
 ## Data and privacy
 
 - **Data held:**
-  - for each request to join: the email Cloudflare checked, a display name, an optional note and the date;
+  - for each request to join: the email Cloudflare checked, a display name, an optional note and the date. Until roadmap slice 2 the email is typed by the person and nobody checks it (`docs/decisions/0006-sign-up-before-sign-in.md`);
   - for each member: their email, display name, role and the date they were approved;
   - each member's list: manga, reading links and progress;
   - the forum: shared readings (a copy of name, manga status, my status and last read, plus an optional comment), comments and thumbs up;

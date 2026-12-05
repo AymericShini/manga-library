@@ -3,13 +3,33 @@ import { loadSettings, loadStorageSettings } from "./settings.ts";
 
 const complete = { DATABASE_PATH: "data/list.sqlite", BACKUP_DIR: "data/backups", HOST: "127.0.0.1", PORT: "3000" };
 
-test("all four settings are read", () => {
+test("all settings are read", () => {
   expect(loadSettings(complete)).toEqual({
     databasePath: "data/list.sqlite",
     backupDir: "data/backups",
     host: "127.0.0.1",
     port: 3000,
+    publicOrigin: "http://localhost:5173",
   });
+});
+
+test("the public address defaults to the development page, which only this computer opens", () => {
+  expect(loadSettings(complete).publicOrigin).toBe("http://localhost:5173");
+});
+
+test("the public address is read as an origin", () => {
+  expect(loadSettings({ ...complete, PUBLIC_ORIGIN: "https://list.example.com" }).publicOrigin).toBe(
+    "https://list.example.com",
+  );
+});
+
+test.each([
+  "list.example.com",
+  "https://list.example.com/",
+  "https://list.example.com/sign-up",
+  "ftp://list.example.com",
+])("a public address of %j stops startup", (value) => {
+  expect(() => loadSettings({ ...complete, PUBLIC_ORIGIN: value })).toThrow(/PUBLIC_ORIGIN/);
 });
 
 test("a missing database path stops startup and names the setting", () => {

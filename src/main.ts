@@ -5,6 +5,8 @@ import { databaseIsHealthy, openDatabase } from "./list/infrastructure/database.
 import { migrate } from "./list/infrastructure/migrate.ts";
 import { SqliteMangaListReader } from "./list/infrastructure/sqlite-manga-list-reader.ts";
 import { buildServer } from "./list/interface/http/server.ts";
+import { askToJoin } from "./membership/application/ask-to-join.ts";
+import { SqliteSignUpRequests } from "./membership/infrastructure/sqlite-sign-up-requests.ts";
 import { loadSettings } from "./settings.ts";
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -16,9 +18,12 @@ export async function createApp(env: Env) {
   try {
     await migrate(db, { backupDir: settings.backupDir });
     const reader = new SqliteMangaListReader(db);
+    const signUpRequests = new SqliteSignUpRequests(db);
     const webRoot = fileURLToPath(new URL("./web/", import.meta.url));
     app = buildServer({
       publicList: () => getPublicList(reader),
+      askToJoin: (input) => askToJoin(signUpRequests, input, () => new Date()),
+      publicOrigin: settings.publicOrigin,
       health: () => databaseIsHealthy(db),
       webRoot: existsSync(webRoot) ? webRoot : null,
       log: (entry) => console.log(JSON.stringify(entry)),

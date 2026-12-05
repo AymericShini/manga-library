@@ -18,7 +18,7 @@ afterEach(() => temp.cleanup());
 test("init creates a new database with every change applied", async () => {
   await runDatabaseCommand("init", env);
   const db = openDatabase(env.DATABASE_PATH ?? "", { readOnly: true });
-  expect(schemaVersion(db)).toBe(1);
+  expect(schemaVersion(db)).toBe(2);
   db.close();
 });
 

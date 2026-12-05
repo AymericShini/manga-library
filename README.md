@@ -41,9 +41,9 @@ npm run dev:server
 npm run dev:web
 ```
 
-Then open http://localhost:5173.
+Then open http://localhost:5173/login. Members-only pages come later: for now there is the login page, the sign-up form at `/sign-up`, which saves a request for an admin to review, and `/sign-in`, which says sign-in opens soon.
 
-To run the built app instead: `npm run build`, then `npm start`, and open http://127.0.0.1:3000. Every command reads `.env` when it exists. Without one, set the four settings as environment variables.
+To run the built app instead: `npm run build`, then `npm start`, and open http://127.0.0.1:3000. Every command reads `.env` when it exists. Without one, set the four required settings as environment variables. `PUBLIC_ORIGIN` is the exact address people open (default `http://localhost:5173`); sign-up requests from any other origin are refused, so set it to `http://127.0.0.1:3000` for the built app.
 
 ## Test
 
