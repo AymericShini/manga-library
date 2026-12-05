@@ -1,5 +1,7 @@
 # Sharing the list
 
+> **Retired** by `docs/decisions/0005-members-and-approval.md`: there is no public page in the members-only app. This screen is not built, and roadmap slice 4 removes sharing the list and this file.
+
 Part of the management page. Slices 12, 13, 15 and 22.
 
 ## Summary line

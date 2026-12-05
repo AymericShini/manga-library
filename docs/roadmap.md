@@ -1,47 +1,80 @@
 # Roadmap
 
-Phase 1 is built in the slices below, in this order. Slices 1 to 21 are each one pull request. Slice 22 is the step where the owner's real list is added, after the app goes online. Rule ids come from `docs/domain-rules.md`. Screens are described in `docs/ui/`.
+The members-only app (`docs/decisions/0005-members-and-approval.md`) is built in the slices below, in this order. Slices 1 to 25 are each one pull request. Slice 26 is the step where real lists and members are added, after the app goes online. Rule ids come from `docs/domain-rules.md`, and ids not there yet come from ADR 0005. Screens are described in `docs/ui/`.
+
+Reordered on 2026-12-05 for the members-only direction. The old public-page and list-sharing slices (old 12 to 16) are dropped. Old slices 2 to 11 and 17 to 22 keep their content, with new numbers.
 
 ## Gates
 
-- **Setup before slice 1:** the project setup is finished and checked. This includes the checks at the first install and when CI is set up in `docs/decisions/0001-stack.md`, and the code that runs database changes, with a backup before each change and a tested undo. Rule coverage, mutation tests on the domain layer, and accessibility checks for every page run from the start.
-- **Whole slices:** each slice that adds or changes a page showing or saving list data includes the page, API, rules and SQLite storage it needs. Pages never use fake data or fake endpoints.
-- **Reference path:** during setup, one path goes through the real page, API and SQLite database. It reads the new list, which is empty and private, and shows `There is no public list here.` It sends no list data. It is not a slice.
-- **Container checks:** once CI is set up, before slice 1, GitHub Actions builds and tests the production container on every pull request, with made-up data. Slices 17 and 18 add its backup and restore checks.
-- **Access and demo tests:** each slice writes the tests in `docs/decisions/0004-owner-access.md` for the parts it builds.
-- **Owner access first:** slice 1 must pass its access tests before any other management feature is built. The live access checks come after the app goes online.
-- **Sharing:** slice 14 must pass its exact response tests before slice 15 makes it possible to publish the list. Until then, the list stays private outside tests.
-- **Demo:** slice 21 must pass its tests that demo responses come only from the demo database, and that nobody can change demo data, before it is merged.
-- **Going online:** the app goes online after slices 1 to 21 are merged and before slice 22. Before that, all automated checks pass, including the privacy, access, import, backup and restore tests, and the steps for taking the app offline and recovering it are written. Until the app goes online, nothing is reachable from the internet.
-- **Made-up data only:** only made-up data is used before slice 22.
-- **Before real data:** slice 22 needs the live checks of owner access, public responses, caching and restore. Restoring a daily backup and the whole host must both be tested. The restored host stays disconnected from the network until its list is private, and a test copy stays disconnected until it is deleted. The steps for taking the app offline and recovering it must also be tested.
+- **Screens first:** before a slice is built, its screen files in `docs/ui/` are written and agreed, and new mockup views exist for any new screen. The slice still builds its page, API, rules and storage together. Pages never use fake data or fake endpoints.
+- **Setup before slice 1:** done. It covers the project setup, CI, the container checks, rule coverage, mutation tests and accessibility checks.
+- **Access tests:** each slice writes the tests in ADR 0004 and ADR 0005 for the parts it builds.
+- **Membership first:** slices 1 to 4 must pass their access tests for every role before any other list or forum feature is built.
+- **Forum privacy:** slice 15 must pass its exact response tests (R-FORUM-001, and no email in any member or forum response) before slices 16 to 19 are built.
+- **Deletion:** slice 20 must pass its tests that removal deletes every row of the member in every context, before slices 21 and 22. Slice 22 must pass its test that a restore re-applies the deletion log.
+- **Demo:** slice 25 must pass its tests that demo responses come only from the demo database, and that nobody can change demo data, before it is merged.
+- **Going online:** the app goes online after slices 1 to 25 are merged and before slice 26. Before that:
+  - all automated checks pass, including the access, privacy, deletion, import, backup and restore tests;
+  - the steps for taking the app offline and recovering it are written.
 
-## Phase 1 slices
+  Until then, nothing is reachable from the internet.
+- **Made-up data only:** only made-up data is used before slice 26.
+- **Before real data:** slice 26 needs:
+  - the live checks of every role, the Cloudflare Access paths and bypasses, exact responses, caching and restore;
+  - a tested restore of a daily backup and of the whole host;
+  - the reviewed privacy notice.
 
-1. Only the owner can open the management page. Includes the login page with only **Sign in**. Gate: owner access first. Rules: none. Screens: `docs/ui/login.md`, `docs/ui/management.md`.
-2. The owner adds a manga and sees it in the table. Rules: R-LIST-001, R-LIST-002, R-LIST-003, R-LIST-004, R-LIST-014, R-LIST-025, R-LIST-026. Screens: `docs/ui/manga-form.md`, `docs/ui/management.md`.
-3. The owner opens the last-read link. Rules: R-LIST-005, R-LIST-006. Screens: `docs/ui/management.md`.
-4. The owner edits a manga, and Read on follows its rules. Rules: R-LIST-001, R-LIST-002, R-LIST-003, R-LIST-004, R-LIST-007, R-LIST-008, R-LIST-009, R-LIST-017, R-LIST-026. Screens: `docs/ui/manga-form.md`.
-5. The owner keeps what they typed when a save fails, conflicts or their sign-in expires, and the page updates when another device changes the list. Rules: R-LIST-017. Screens: `docs/ui/manga-form.md`, `docs/ui/management.md`.
-6. The owner undoes an edit. Rules: R-LIST-008, R-LIST-017, R-LIST-018. Screens: `docs/ui/management.md`.
-7. The owner marks or unmarks a favorite. Rules: R-LIST-017. Screens: `docs/ui/management.md`.
-8. The owner deletes a manga. Rules: R-LIST-017. Screens: `docs/ui/management.md`.
-9. The owner sorts by one column and chooses which status comes first. Not set is always last and cannot be chosen first. Rules: none; the status orders are in `docs/glossary.md`. Screens: `docs/ui/management.md`.
-10. The owner shows or hides columns. Rules: none. Screens: `docs/ui/management.md`.
-11. The owner uses the table as cards on a phone. Rules: none. Screens: `docs/ui/management.md`.
-12. The owner makes a manga public or private, and can undo it. Rules: R-LIST-017, R-LIST-019. Screens: `docs/ui/sharing.md`, `docs/ui/management.md`.
-13. The owner previews the shared manga. The preview shows the manga that would be shared, and whether visitors can see them now. Rules: R-LIST-010, R-LIST-011. Screens: `docs/ui/sharing.md`.
-14. Visitors see only the shared manga. Gate: sharing. Rules: R-LIST-010, R-LIST-011, R-LIST-024. Screens: `docs/ui/public.md`.
-15. The owner publishes the list after confirming what will be shared, or makes it private. Gate: sharing. Rules: R-LIST-012, R-LIST-013, R-LIST-022. Screens: `docs/ui/sharing.md`.
-16. Visitors sort the shared manga, use cards on a phone, and see changes without reloading. Rules: R-LIST-011. Screens: `docs/ui/public.md`.
-17. Daily backups are made, checked and kept without the owner having to do anything. Includes keeping the latest 14, reporting a failed or missing backup to the maintainer outside the app, and the container's backup check. Rules: none. Screens: none; nothing is shown in the app.
-18. The owner can restore a backup, and the list is private. Includes the container's restore check. Rules: R-LIST-020. Screens: none; it is an operating procedure.
-19. The owner previews an import and sees every problem. Rules: R-LIST-015, R-LIST-016, R-LIST-021, R-LIST-027. Screens: `docs/ui/import.md`.
-20. The owner imports every new manga or none. Includes the test with 1,000 items. Rules: R-LIST-015, R-LIST-016, R-LIST-021, R-LIST-023. Screens: `docs/ui/import.md`.
-21. Anyone can try a read-only demo with made-up manga from the login page. Adds **Try the demo** and the demo described in `docs/decisions/0004-owner-access.md`. Gate: demo. Rules: none of its own; the demo list follows every list rule. Screens: `docs/ui/demo.md`, `docs/ui/login.md`.
-22. The owner adds their real list after the live checks pass. Gates: going online, before real data. Rules: none. Screens: `docs/ui/import.md`, `docs/ui/sharing.md`.
+  The restored host stays disconnected from the network until it has re-applied the deletion log.
+
+## Slices
+
+### Membership
+
+1. **Built, waiting for push** (`feat/owner-access`). Only the owner can open their list page at `/list`. Includes the login page with **Sign in**. Rules: none. Screens: `docs/ui/login.md`, `docs/ui/management.md`.
+2. A person asks to join at `/sign-up`, sees that their request was sent, and can cancel it. A refused person sees that they were not approved. The login page gets **Ask to join** and loses the link to the public page. Starts the Membership context and its route group. Rules: R-MEM-002, R-MEM-003. Screens: `docs/ui/sign-up.md`, `docs/ui/sign-up-confirmation.md`, `docs/ui/login.md`.
+3. The admin approves or refuses requests, and forgets refusals, on `/admin/requests`. Adds the admin route group and `ADMIN_EMAIL`, which replaces the owner email setting. The admin is a member from the start. Rules: R-MEM-004, R-MEM-005. Screens: `docs/ui/admin-requests.md`.
+4. Approved members open their own list. Gate: membership first. The server accepts approved members instead of the owner's email, and every list route loads only the requesting member's list.
+   - Removes the public page, `/api/public`, the visitor role, visibility, and the rules ADR 0005 retires (R-LIST-010 to 015, 019, 020, 022 and 024), with their tests and their ids in `scripts/rule-coverage-pending.txt`.
+   - Updates `AGENTS.md` (the reference path and the visitors rule), `management.md`, `manga-form.md`, `import.md` and `demo.md`, and deletes `public.md` and `sharing.md`.
+   - Adds the member top bar.
+
+   Rules: R-MEM-001. Screens: `docs/ui/management.md`, `docs/ui/sign-up-confirmation.md` (welcome notice).
+
+### A member's list
+
+5. A member adds a manga and sees it in the table. Rules: R-LIST-001, R-LIST-002, R-LIST-003, R-LIST-004, R-LIST-025, R-LIST-026. Screens: `docs/ui/manga-form.md`, `docs/ui/management.md`.
+6. A member opens the last-read link. Rules: R-LIST-005, R-LIST-006. Screens: `docs/ui/management.md`.
+7. A member edits a manga, and Read on follows its rules. Rules: R-LIST-001, R-LIST-002, R-LIST-003, R-LIST-004, R-LIST-007, R-LIST-008, R-LIST-009, R-LIST-017, R-LIST-026. Screens: `docs/ui/manga-form.md`.
+8. A member keeps what they typed when a save fails, conflicts or their sign-in expires, and the page updates when another device changes the list. Rules: R-LIST-017. Screens: `docs/ui/manga-form.md`, `docs/ui/management.md`.
+9. A member undoes an edit. Rules: R-LIST-008, R-LIST-017, R-LIST-018. Screens: `docs/ui/management.md`.
+10. A member marks or unmarks a favorite. Rules: R-LIST-017. Screens: `docs/ui/management.md`.
+11. A member deletes a manga. Rules: R-LIST-017. Screens: `docs/ui/management.md`, `docs/ui/shared-reading.md` (the note when it is shared).
+12. A member sorts by one column and chooses which status comes first. Not set is always last and cannot be chosen first. Rules: none; the status orders are in `docs/glossary.md`. Screens: `docs/ui/management.md`.
+13. A member shows or hides columns. Rules: none. Screens: `docs/ui/management.md`.
+14. A member uses the table as cards on a phone. Rules: none. Screens: `docs/ui/management.md`.
+
+### Forum
+
+15. A member shares a manga after confirming its preview, and members see it on the forum. Starts the Forum context. Gate: forum privacy. Rules: R-FORUM-001, R-FORUM-002, R-FORUM-003. Screens: `docs/ui/shared-reading.md`, `docs/ui/forum.md`.
+16. Members comment on a shared reading, and edit or delete their own comments. Rules: R-FORUM-005. Screens: `docs/ui/forum.md`.
+17. Members give and take back a thumbs up. Rules: R-FORUM-004. Screens: `docs/ui/forum.md`.
+18. A member copies a shared reading to their own list, after confirming it and giving a link. Rules: R-FORUM-006, R-LIST-001, R-LIST-004. Screens: `docs/ui/forum.md`.
+19. A member updates or deletes their own shared reading, and the admin deletes any shared reading or comment. Rules: R-FORUM-002, R-FORUM-005. Screens: `docs/ui/shared-reading.md`, `docs/ui/forum.md`.
+
+### Leaving, backups and import
+
+20. The admin removes a member, and a member deletes their own account. All their data is deleted in every context, and an interrupted deletion finishes when the app starts. Gate: deletion. Rules: R-MEM-005, R-MEM-006. Screens: `docs/ui/admin-requests.md`, `docs/ui/account.md`.
+21. Daily backups are made, checked and kept without anyone having to do anything. Includes keeping the latest 14, reporting a failed or missing backup to the maintainer outside the app, and the container's backup check. Rules: none. Screens: none; nothing is shown in the app.
+22. The admin can restore a backup, and every member in the deletion log is deleted again before the app accepts requests. Includes the container's restore check. Gate: deletion. Rules: R-MEM-007. Screens: none; it is an operating procedure.
+23. A member previews an import and sees every problem. Rules: R-LIST-016, R-LIST-021, R-LIST-027. Screens: `docs/ui/import.md`.
+24. A member imports every new manga or none. Includes the test with 1,000 items. Rules: R-LIST-016, R-LIST-021, R-LIST-023. Screens: `docs/ui/import.md`.
+
+### Demo and going online
+
+25. Anyone can try a read-only demo with made-up manga from the login page. Adds **Try the demo** and the demo described in ADR 0004. The demo has a list only, with no forum or membership. Gate: demo. Rules: none of its own; the demo list follows every list rule. Screens: `docs/ui/demo.md`, `docs/ui/login.md`.
+26. The admin adds their real list and approves the first members after the live checks pass. Gates: going online, before real data. Rules: none. Screens: `docs/ui/import.md`, `docs/ui/sign-up.md` (the reviewed privacy notice).
 
 ## Later phases
 
-- **Phase 2:** alerts when a followed manga may have a new chapter.
-- **Phase 3:** accounts, sharing between users and discussion.
+- Alerts when a followed manga may have a new chapter.
+- Reporting forum content, if the group grows.
