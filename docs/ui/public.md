@@ -1,5 +1,7 @@
 # Public page
 
+> **Retired** by `docs/decisions/0005-members-and-approval.md`: there is no public page in the members-only app. This screen is not built, and roadmap slice 4 removes the public page and this file.
+
 Address: `/`. Anyone, read-only. Slices 14 and 16.
 
 ## Desktop (1440 by 900)

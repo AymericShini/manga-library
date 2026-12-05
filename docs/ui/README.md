@@ -4,17 +4,31 @@ The text files in this folder are the source of truth for every screen. [DESIGN.
 
 | Screen | File | Roadmap slices |
 | --- | --- | --- |
-| Management page: table, cards, sorting, columns, switches, row buttons, Undo, updates from other devices, states, delete | [management.md](management.md) | 1 to 13, 15 |
-| Adding and editing a manga | [manga-form.md](manga-form.md) | 2, 4, 5 |
-| Sharing the list: summary, preview, publishing | [sharing.md](sharing.md) | 12, 13, 15, 22 |
-| Importing a list | [import.md](import.md) | 19, 20, 22 |
-| Public page | [public.md](public.md) | 14, 16 |
-| Login page | [login.md](login.md) | 1, 21 |
-| Read-only demo | [demo.md](demo.md) | 21 |
+| Management page (a member's list): table, cards, sorting, columns, switches, row buttons, Undo, updates from other devices, states, delete | [management.md](management.md) | 1, 4 to 14 |
+| Adding and editing a manga | [manga-form.md](manga-form.md) | 5, 7, 8 |
+| Importing a list | [import.md](import.md) | 23, 24, 26 |
+| Login page | [login.md](login.md) | 1, 2, 25 |
+| Read-only demo | [demo.md](demo.md) | 25 |
+| Asking to join | [sign-up.md](sign-up.md) | 2 |
+| After asking: sent, refused, approved | [sign-up-confirmation.md](sign-up-confirmation.md) | 2 |
+| Admin: requests and members | [admin-requests.md](admin-requests.md) | 3, 20 |
+| Forum, shared reading page, comments, copy to my list | [forum.md](forum.md) | 15 to 19 |
+| Sharing a reading from the list | [shared-reading.md](shared-reading.md) | 15, 19 |
+| Account and deleting it | [account.md](account.md) | 20 |
+| Public page (retired) | [public.md](public.md) | Removed in 4 |
+| Sharing the list (retired) | [sharing.md](sharing.md) | Removed in 4 |
 
-Slice 17 (daily backups) and slice 18 (restore) have no screen. Backups are the maintainer's job and are never shown in the app.
+Slice 21 (daily backups) and slice 22 (restore) have no screen. Backups are the maintainer's job and are never shown in the app.
 
-There is no Alert column in phase 1. Alerts are planned for phase 2.
+There is no Alert column. Alerts are planned for a later phase.
+
+## Members-only direction
+
+`docs/decisions/0005-members-and-approval.md` removes the public page, visitors and visibility. Until slice 4 is built:
+
+- `management.md`, `manga-form.md`, `import.md` and `demo.md` still mention visibility, **Preview public page** and making the list public or private. Slice 4 removes these from the screens and the files, and adds the member top bar (My list, Forum, Account, and Admin for the admin).
+- `public.md` and `sharing.md` describe screens that will not be built. Slice 4 deletes the public page and these files.
+- The images in `images/` and the views in `mockups.html` still show the single-owner screens. New views for the screens above are added before the slice that builds each one.
 
 ## Images
 
