@@ -64,7 +64,7 @@ export function SignUpPage() {
   }
 
   function leave(field: Field) {
-    if (!required.includes(field) || !isEmpty(field) || errors[field]) return;
+    if (!required.includes(field) || !isEmpty(field) || errors[field] === "missing") return;
     setErrors((current) => ({ ...current, [field]: "missing" }));
     clearTimeout(announceTimer.current);
     setAnnouncement("");
@@ -74,6 +74,7 @@ export function SignUpPage() {
   function edit(field: Field) {
     if (errors[field] !== "missing" || isEmpty(field)) return;
     setErrors(({ [field]: _fixed, ...rest }) => rest);
+    clearTimeout(announceTimer.current);
     setAnnouncement((current) => (current.startsWith(`${labels[field]}:`) ? "" : current));
   }
 

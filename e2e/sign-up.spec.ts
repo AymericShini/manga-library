@@ -149,3 +149,25 @@ test("an unreachable server is blamed on the connection", async ({ page }) => {
     "Error: Your request could not be sent. Check your connection, then try again.",
   );
 });
+
+test("emptying a field that had a format error asks for a value instead", async ({ page }) => {
+  await page.goto("/sign-up");
+  const email = page.getByLabel("Email");
+  await email.fill("not-an-email");
+  await page.getByLabel("Display name").fill("Ana");
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(email).toHaveAccessibleDescription("Error: Enter a valid email, such as name@example.com.");
+  await email.fill("");
+  await page.keyboard.press("Tab");
+  await expect(email).toHaveAccessibleDescription("Error: Enter your email.");
+});
+
+test("an error fixed before it is announced is never announced", async ({ page }) => {
+  await page.goto("/sign-up");
+  const email = page.getByLabel("Email");
+  await email.focus();
+  await page.keyboard.press("Tab");
+  await email.fill("ana@example.com");
+  await page.waitForTimeout(800);
+  await expect(page.locator('[aria-live="polite"]')).toHaveText("");
+});

@@ -50,7 +50,7 @@ The card is the same as the login card. **Send request** is the one filled butto
 ## Content
 
 - Each field has a visible label. Errors appear under their field, start with `Error:`, give the field a red border, and keep what was typed. The first field with an error gets focus.
-- Email and display name are required. A required field that is left empty gets its error as soon as the person leaves it, even if they typed nothing, and the error is announced once. **Send request** with a required field empty sends nothing: every empty required field gets its error and the first one gets focus. An error goes away as soon as the field is filled.
+- Email and display name are required. A required field that is left empty gets its error as soon as the person leaves it, even if they typed nothing, and the error is announced once. **Send request** with a required field empty sends nothing: every empty required field gets its error and the first one gets focus. An empty-field error goes away as soon as the field is filled. A format error from the server stays until the next send, because typing does not prove the new value is right.
   - `Error: Enter your email.`
   - `Error: Enter a display name.`
   - `Error: Enter a valid email, such as name@example.com.`
