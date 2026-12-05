@@ -1,63 +1,68 @@
 # Sign-up page
 
-Address: `/sign-up`. Anyone. Slice 1. Rules: R-MEM-001 to R-MEM-004 (`docs/decisions/0005-sign-up-requests.md`).
+Address: `/sign-up`. Anyone with an email Cloudflare Access has checked (`docs/decisions/0005-members-and-approval.md`). Roadmap slice 2.
 
-## Desktop and phone: the form
+The page shows one of four states, chosen by the server from the signed-in email's own record. It never shows anything about other people.
+
+## Desktop and phone: no record yet
 
 ```text
 +-----------------------------------+
 |            [logo]                 |
-|        Ask to join                |
+|      Ask to join Manga Library    |
 | Members keep their own manga list |
 | and share readings with each      |
 | other. An admin reviews every     |
 | request.                          |
 |                                   |
-| Email                             |
-| [_____________________________]   |
+| Signed in as ana@example.com      |
+|                                   |
 | Display name                      |
 | [_____________________________]   |
 | Other members see this name, not  |
-| your email. Up to 40 characters.  |
+| your email. 1 to 40 characters.   |
+|                                   |
 | Note for the admin (optional)     |
+| [_____________________________]   |
 | [_____________________________]   |
 | 0 of 280 characters               |
 |                                   |
-| We keep your email, display name  |
-| and note only to review your      |
-| request.                          |
+| What we store: your email, your   |
+| display name and this note. If    |
+| you are approved, also your list  |
+| and what you post. Delete it any  |
+| time from your account page.      |
+| [Read the privacy notice]         |
+|                                   |
 | [Send request ->]                 |
 +-----------------------------------+
   <- Back to the login page
 ```
 
-The card is the same as the login card. **Send request** is the one filled button and fills the card's width.
-
-## Desktop and phone: sent
-
-```text
-+-----------------------------------+
-|            [check]                |
-|        Request sent               |
-| Thank you. An admin will review   |
-| your request. You do not need to  |
-| send it again.                    |
-|                                   |
-| [Back to the login page]          |
-+-----------------------------------+
-```
+The card is the same as the login card: about 26rem wide, centered, with the faint accent glow. **Send request** is the one filled button and fills the card's width.
 
 ## Content
 
-- Each field has a visible label. Errors appear under their field, start with `Error:`, give the field a red border, and keep what was typed. The first field with an error gets focus.
-- Email and display name are required. A required field that is left empty gets its error as soon as the person leaves it, even if they typed nothing, and the error is announced once. **Send request** with a required field empty sends nothing: every empty required field gets its error and the first one gets focus. An empty-field error goes away as soon as the field is filled. A format error from the server stays until the next send, because typing does not prove the new value is right.
-  - `Error: Enter your email.`
+- **Signed in as** shows the email from the token, so the person knows which address the admin will see. It is the only place an email appears outside the admin page.
+- **Display name** is required. Errors appear under the field, start with `Error:` and keep what was typed:
   - `Error: Enter a display name.`
-  - `Error: Enter a valid email, such as name@example.com.`
-  - `Error: Enter a display name of up to 40 characters.`
-  - `Error: Use 280 characters or fewer in the note.`
-- The counter under the note says how many characters are used. It is not announced on every key press.
-- While the request is being sent, **Send request** says `Sending…` and cannot be selected again.
-- If the server cannot be reached, a notice says `Error: Your request could not be sent. Check your connection, then try again.` If the server answers with an error, the notice says `Error: Your request could not be saved. Try again in a few minutes.` Either way the form keeps what was typed.
-- A repeated request with the same email shows the same `Request sent` page. The page never says whether an email has asked before.
+  - `Error: Use 40 characters or fewer.`
+  - `Error: This name is taken. Choose another.` (R-MEM-002)
+- **Note for the admin** is optional, up to 280 characters, plain text. The counter updates as the person types and is announced only when they stop typing.
+- **Read the privacy notice** opens the notice on the same page in a dialog. Its text is written and reviewed by the owner before the first person other than the owner is approved (`docs/00-brief.md`).
+- After **Send request**, the page shows the confirmation (`sign-up-confirmation.md`).
+- If the email already belongs to a member, the page sends them to `/list`.
 - The page asks search engines not to index it.
+
+## Login page changes
+
+In the same slice, the login page (`login.md`):
+
+- changes its tagline to `Track what you read. Share it with members.`;
+- gets **Ask to join**, which opens `/sign-up`, under **Sign in**, with the hint `New here? An admin reviews every request.`;
+- loses **Back to the public page**, because there is no public page.
+
+## Keyboard
+
+- Tab order: Display name, Note, Read the privacy notice, Send request, Back to the login page.
+- Pressing Enter in Display name sends the request. Enter in Note adds a line.

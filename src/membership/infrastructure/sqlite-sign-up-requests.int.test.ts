@@ -25,7 +25,7 @@ function request(email: string, note: string | null = null) {
   return result.request;
 }
 
-test("R-MEM-004: a request is saved once per email, ignoring letter case", async () => {
+test("R-MEM-003: a request is saved once per email, ignoring letter case", async () => {
   const db = await newDatabase();
   const requests = new SqliteSignUpRequests(db);
   expect(requests.add(request("Ana@Example.com", "Hi"))).toBe("added");

@@ -46,7 +46,7 @@ module.exports = {
     {
       name: "membership-domain-imports-only-its-domain",
       severity: "error",
-      comment: "The membership domain imports nothing outside itself (ADR 0005).",
+      comment: "The membership domain imports nothing outside itself (ADR 0006).",
       from: { path: "^src/membership/domain/" },
       to: { pathNot: "^src/membership/domain/" },
     },

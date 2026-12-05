@@ -24,7 +24,7 @@ test("a valid request is saved and received", () => {
   expect(saved).toHaveLength(1);
 });
 
-test("R-MEM-004: a repeated request gets the same answer as a new one", () => {
+test("R-MEM-003: a repeated request gets the same answer as a new one", () => {
   const { saved, requests } = memoryRequests();
   const input = { email: "ana@example.com", displayName: "Ana", note: null };
   const first = askToJoin(requests, input, now);

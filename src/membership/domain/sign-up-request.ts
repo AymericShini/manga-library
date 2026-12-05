@@ -86,6 +86,6 @@ export class SignUpRequest {
 }
 
 export interface SignUpRequests {
-  /** Saves the request unless one with the same email key exists (R-MEM-004). */
+  /** Saves the request unless one with the same email key exists (R-MEM-003). */
   add(request: SignUpRequest): "added" | "already-asked";
 }
