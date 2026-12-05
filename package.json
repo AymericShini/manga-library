@@ -16,7 +16,15 @@
     "start": "node --env-file-if-exists=.env dist/main.js",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json && eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test:all": "vitest run && playwright test",
+    "arch": "depcruise src --config .dependency-cruiser.cjs",
+    "rules": "node scripts/rule-coverage.mjs",
+    "coverage": "vitest run --coverage",
+    "check:fast": "npm run lint && npm test",
+    "check": "npm run lint && npm run arch && npm run rules && npm run coverage && npm run test:e2e"
   },
   "dependencies": {
     "@fastify/static": "10.1.10",

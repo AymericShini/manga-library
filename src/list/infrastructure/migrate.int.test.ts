@@ -98,7 +98,9 @@ test("a change without its undo file fails to undo and names the file", async ()
   const { rmSync } = await import("node:fs");
   rmSync(path.join(dir, "0001-create-list.down.sql"));
   await migrate(db, { backupDir, migrationsDir: dir, now: fixedNow });
-  await expect(undoLast(db, { backupDir, migrationsDir: dir, now: fixedNow })).rejects.toThrow(/0001-create-list\.down\.sql/);
+  await expect(undoLast(db, { backupDir, migrationsDir: dir, now: fixedNow })).rejects.toThrow(
+    /0001-create-list\.down\.sql/,
+  );
   expect(schemaVersion(db)).toBe(1);
   db.close();
 });

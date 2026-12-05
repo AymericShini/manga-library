@@ -11,8 +11,10 @@ Node.js 26.13.1 only. In PowerShell, put it first in each new terminal: `$env:Pa
 - Run: `npm run dev:server` and `npm run dev:web` in two terminals, then open http://localhost:5173
 - Test all: `npm test && npm run test:e2e`
 - Test one: `npx vitest run <file>`
-- Types / lint / format: `npm run typecheck` (lint and format are added with the checks)
-- Check everything (same as CI): `<command>`
+- Types / lint / format: `npm run lint` (fix formatting with `npm run format`)
+- Layer rules: `npm run arch`. Rule coverage: `npm run rules`; a slice that adds a rule's tests removes its id from `scripts/rule-coverage-pending.txt`.
+- Check everything (same as CI): `npm run check`
+- Fast check (pre-commit hook and the agent's stop hook): `npm run check:fast`
 - Coverage floor: 80% of lines in `src/list`, except `interface/web`
 
 ## Map

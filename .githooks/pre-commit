@@ -4,3 +4,9 @@ if [ "$(git symbolic-ref --quiet --short HEAD)" = "main" ] && git rev-parse --ve
   echo "Commits on main are refused. Create a branch first: git switch -c <type>/<short-description>" >&2
   exit 1
 fi
+
+# Fast check: lint, types, format and unit tests (AGENTS.md).
+npm run --silent check:fast || {
+  echo "Fast check failed. Fix it before committing." >&2
+  exit 1
+}

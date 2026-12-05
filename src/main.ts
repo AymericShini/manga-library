@@ -41,7 +41,9 @@ if (import.meta.main) {
   try {
     const { app, settings, close } = await createApp(process.env);
     for (const signal of ["SIGINT", "SIGTERM"] as const) {
-      process.once(signal, () => close().catch((error: unknown) => console.error(error instanceof Error ? error.message : error)));
+      process.once(signal, () => {
+        close().catch((error: unknown) => console.error(error instanceof Error ? error.message : error));
+      });
     }
     await app.listen({ host: settings.host, port: settings.port }).catch(async (error: unknown) => {
       await close();

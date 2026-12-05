@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 // Set per project to its fast check (unit tests, lint); quote the same command in AGENTS.md.
-export const FAST_CHECK = "";
+export const FAST_CHECK = "npm run check:fast";
 
 const TAIL_LINES = 30;
 

@@ -22,6 +22,8 @@ test("the public page fits the screen without sideways scrolling", async ({ page
 test("the public page has no WCAG 2.2 AA violations", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("There is no public list here.")).toBeVisible();
-  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
   expect(results.violations).toEqual([]);
 });

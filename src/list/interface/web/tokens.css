@@ -79,7 +79,9 @@
 
 /* Touch screens get larger targets */
 @media (pointer: coarse) {
-  :root { --target-min: 2.75rem; }
+  :root {
+    --target-min: 2.75rem;
+  }
 }
 
 /* Browsers without light-dark() */
