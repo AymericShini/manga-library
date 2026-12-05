@@ -1,6 +1,6 @@
 # Manga Library design
 
-How the app looks and feels. Agents read this before changing any screen. Values live in [`tokens.css`](tokens.css), and the screens are in this folder.
+How the app looks and feels. Agents read this before changing any screen. Values live in [`tokens.css`](../../src/list/interface/web/tokens.css), and the screens are in this folder.
 
 This is Manga Library's own design. It takes its general direction from an MIT-licensed analysis of Linear's site in [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md), read on 2026-12-02. It does not use Linear's name, logo, fonts or exact colors, and it is not meant to look like Linear's product.
 

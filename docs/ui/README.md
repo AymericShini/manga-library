@@ -1,6 +1,6 @@
 # Screens
 
-The text files in this folder are the source of truth for every screen. [DESIGN.md](DESIGN.md) describes the look, the images show the same screens, and `docs/decisions/0002-ui.md` explains the components and visual rules. The app uses `tokens.css` unchanged.
+The text files in this folder are the source of truth for every screen. [DESIGN.md](DESIGN.md) describes the look, the images show the same screens, and `docs/decisions/0002-ui.md` explains the components and visual rules. The tokens are in [`src/list/interface/web/tokens.css`](../../src/list/interface/web/tokens.css), which the app and the mockups both load.
 
 | Screen | File | Roadmap slices |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ There is no Alert column in phase 1. Alerts are planned for phase 2.
 
 ## Images
 
-[`mockups.html`](mockups.html) draws every view from made-up data. It needs no network access, and loads no file except `tokens.css`. Open it with `?view=` and an image name without `.png`. The images in `images/` were saved from it with a headless browser, at 1440 by 900 CSS pixels for desktop and 375 by 812 for phone. Views ending in `-dark` use the dark colors.
+[`mockups.html`](mockups.html) draws every view from made-up data. It needs no network access, and loads no file except the app's `tokens.css`. Open it with `?view=` and an image name without `.png`. The images in `images/` were saved from it with a headless browser, at 1440 by 900 CSS pixels for desktop and 375 by 812 for phone. Views ending in `-dark` use the dark colors.
 
 | View | Shows |
 | --- | --- |
