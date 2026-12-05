@@ -9,7 +9,7 @@ Phase 1 is built in the slices below, in this order. Slices 1 to 21 are each one
 - **Reference path:** during setup, one path goes through the real page, API and SQLite database. It reads the new list, which is empty and private, and shows `There is no public list here.` It sends no list data. It is not a slice.
 - **Container checks:** once CI is set up, before slice 1, GitHub Actions builds and tests the production container on every pull request, with made-up data. Slices 17 and 18 add its backup and restore checks.
 - **Access and demo tests:** each slice writes the tests in `docs/decisions/0004-owner-access.md` for the parts it builds.
-- **Owner access first:** slice 1 must pass its access tests before any other management feature is built. The live access checks come after the app goes online.
+- **Owner access first:** slice 2 must pass its access tests before any other management feature is built. The live access checks come after the app goes online.
 - **Sharing:** slice 14 must pass its exact response tests before slice 15 makes it possible to publish the list. Until then, the list stays private outside tests.
 - **Demo:** slice 21 must pass its tests that demo responses come only from the demo database, and that nobody can change demo data, before it is merged.
 - **Going online:** the app goes online after slices 1 to 21 are merged and before slice 22. Before that, all automated checks pass, including the privacy, access, import, backup and restore tests, and the steps for taking the app offline and recovering it are written. Until the app goes online, nothing is reachable from the internet.
@@ -18,8 +18,8 @@ Phase 1 is built in the slices below, in this order. Slices 1 to 21 are each one
 
 ## Phase 1 slices
 
-1. Only the owner can open the management page. Includes the login page with only **Sign in**. Gate: owner access first. Rules: none. Screens: `docs/ui/login.md`, `docs/ui/management.md`.
-2. The owner adds a manga and sees it in the table. Rules: R-LIST-001, R-LIST-002, R-LIST-003, R-LIST-004, R-LIST-014, R-LIST-025, R-LIST-026. Screens: `docs/ui/manga-form.md`, `docs/ui/management.md`.
+1. Anyone opens the login page and asks to join at `/sign-up`, and the request is saved. **Sign in** shows that sign-in opens soon. Rules: R-MEM-001, R-MEM-002, R-MEM-003, R-MEM-004. Screens: `docs/ui/login.md`, `docs/ui/sign-up.md`.
+2. Only the owner can open the management page, then the owner adds a manga and sees it in the table. Rules: R-LIST-001, R-LIST-002, R-LIST-003, R-LIST-004, R-LIST-014, R-LIST-025, R-LIST-026. Screens: `docs/ui/manga-form.md`, `docs/ui/management.md`.
 3. The owner opens the last-read link. Rules: R-LIST-005, R-LIST-006. Screens: `docs/ui/management.md`.
 4. The owner edits a manga, and Read on follows its rules. Rules: R-LIST-001, R-LIST-002, R-LIST-003, R-LIST-004, R-LIST-007, R-LIST-008, R-LIST-009, R-LIST-017, R-LIST-026. Screens: `docs/ui/manga-form.md`.
 5. The owner keeps what they typed when a save fails, conflicts or their sign-in expires, and the page updates when another device changes the list. Rules: R-LIST-017. Screens: `docs/ui/manga-form.md`, `docs/ui/management.md`.

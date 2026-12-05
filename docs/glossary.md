@@ -30,4 +30,9 @@ The only vocabulary used in code, tests, issues and UI. No synonyms.
 | Undo | List | To reverse the owner's latest edit or visibility change to one manga. |
 | Backup | List | A checked copy of the saved data, made every day while the app is running. |
 | Restore | List | To replace the saved data with a backup. The list is private afterward. |
+| Sign-up request | Membership | A request to join the app, sent from `/sign-up` with an email, a display name and an optional note. `SignUpRequest` in code. |
+| Display name | Membership | The name a person chooses for other members to see instead of their email. |
+| Note for the admin | Membership | Optional text a person adds to their sign-up request. `RequestNote` in code. |
+| Pending | Membership | A sign-up request that the admin has not reviewed yet. |
+| Admin | Membership | The person who reviews sign-up requests. In phase 1, the owner. |
 | Version | List | A hidden value that goes up each time a manga changes, used to refuse changes based on old data. |

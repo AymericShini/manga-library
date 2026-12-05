@@ -17,11 +17,11 @@ Node.js 26.13.1 only. In PowerShell, put it first in each new terminal: `$env:Pa
 - Fast check (pre-commit hook and the agent's stop hook): `npm run check:fast`
 - Mutation tests on the domain: `npm run mutation` (CI runs them on every pull request and every night; the score must stay at least 80%)
 - CI: `.github/workflows/ci.yml` runs `npm run check` on x64 and arm64, commit lint, mutation tests, and the production container check (`scripts/container-check.sh`).
-- Coverage floor: 80% of lines in `src/list`, except `interface/web`
+- Coverage floor: 80% of lines in `src/list` and `src/membership`, except `interface/web`
 
 ## Map
 
-- Code: `src/list/{domain,application,infrastructure,interface}`. `src/main.ts` starts the app and contains no rules.
+- Code: `src/list/{domain,application,infrastructure,interface}` and `src/membership/{domain,application,infrastructure,interface}` (sign-up requests, ADR 0005). `src/main.ts` starts the app and contains no rules.
 - Pattern to copy: the public reference path. Page `src/list/interface/web/public-page.tsx`, route `src/list/interface/http/public/routes.ts`, use case `src/list/application/get-public-list.ts`, domain `src/list/domain/manga-list.ts`, storage `src/list/infrastructure/sqlite-manga-list-reader.ts`, database changes `src/list/infrastructure/migrations/`.
 - Screens and design: `docs/ui/`, starting with `docs/ui/DESIGN.md`. Tokens: `src/list/interface/web/tokens.css`.
 - Brief and stakes tier: `docs/00-brief.md`. Decisions: `docs/decisions/`.
